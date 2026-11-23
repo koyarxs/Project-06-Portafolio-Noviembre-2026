@@ -34,12 +34,12 @@ npm run cf:preview --workspace @portfolio/web
 
 ## Workers Builds con GitHub
 
-En **Workers & Pages → project-06-portafolio-noviembre-2026 → Settings → Builds**, revisa la conexión existente con `koyarxs/Project-06-Portafolio-Noviembre-2026`.
+En **Workers & Pages → veltrix → Settings → Builds**, revisa la conexión existente con `koyarxs/Project-06-Portafolio-Noviembre-2026`.
 
 | Campo | Valor |
 | --- | --- |
 | Tipo de proyecto | **Worker** |
-| Nombre | `project-06-portafolio-noviembre-2026` |
+| Nombre | `veltrix` |
 | Rama de producción | `main` |
 | Root directory | `/` |
 | Build command | `npm run cf:build --workspace @portfolio/web` |
@@ -61,7 +61,7 @@ El frontend no exige variables `NEXT_PUBLIC_*`. `SITE_URL` es un origen público
 
 | Nombre | Dónde y valor |
 | --- | --- |
-| `SITE_URL` | Origen canónico `https://project-06-portafolio-noviembre-2026.bpyerko.workers.dev`. En ejecución lo declara `apps/web/wrangler.jsonc`. En Workers Builds, conserva el mismo valor como variable de compilación para metadatos, robots y sitemap. |
+| `SITE_URL` | Origen canónico `https://veltrix.bpyerko.workers.dev`. En ejecución lo declara `apps/web/wrangler.jsonc`. En Workers Builds, conserva el mismo valor como variable de compilación para metadatos, robots y sitemap. |
 | `PORTFOLIO_API_URL` | Variable de ejecución del Worker. Base HTTPS pública de NestJS, con sufijo `/api/v1`. |
 | `TAWK_DIRECT_CHAT_URL` | Opcional. Variable de build y ejecución si se habilita el enlace de atención humana. |
 | `IMAGE_HOSTS`, `VERIFIED_DEMO_URLS`, `VERIFIED_DEPLOYMENT_URLS` | Opcionales. Hosts de medios en el build y listas de URLs aprobadas en ejecución. |

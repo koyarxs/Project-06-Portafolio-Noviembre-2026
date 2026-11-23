@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "project-06-portafolio-noviembre-2026",
+  "name": "veltrix",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat"],
@@ -8,7 +8,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
-    "SITE_URL": "https://project-06-portafolio-noviembre-2026.bpyerko.workers.dev"
+    "SITE_URL": "https://veltrix.bpyerko.workers.dev"
   },
   "assets": {
     "binding": "ASSETS",
