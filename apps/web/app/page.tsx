@@ -8,8 +8,8 @@ import { DeveloperAvatar } from '../components/developer-avatar';
 import { HeroSequence } from '../components/hero-sequence';
 import { HeroActions } from '../components/hero-actions';
 import { FaqSection } from '../components/faq-section';
-import { pageMetadata } from '../lib/seo';
-export const metadata = pageMetadata('Yerko Barrera · Full Stack Developer', 'Ingeniero en Computación e Informática. Proyectos Full Stack, desde la interfaz hasta los datos.', '/');
+import { homeMetadata } from '../lib/seo';
+export const metadata = homeMetadata;
 export default function Home() {
  return <>
  <section className="blue-hero orbit-hero" aria-labelledby="hero-title">
