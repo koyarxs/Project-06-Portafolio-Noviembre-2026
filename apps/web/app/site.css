@@ -1,0 +1,8 @@
+/* These global styles share selectors. Keep their cascade in a single CSS entry. */
+@import './globals.css';
+@import './hero-premium.css';
+@import './hero-composition.css';
+@import './navbar.css';
+@import './hero-atmosphere.css';
+@import './avatar-studio.css';
+@import './epic-intro.css';
