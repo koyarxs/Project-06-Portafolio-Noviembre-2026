@@ -1,4 +1,5 @@
 'use client';
+import { Text, useLanguage } from './language-provider';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,34 +35,36 @@ function MessageBubble({ question, attachment }: Message) {
 function ReplyBubble({ reply, onNavigate, thread }: {
   reply: AssistantReply; onNavigate: () => void; thread: RefObject<HTMLDivElement | null>;
 }) {
+  const { t } = useLanguage();
+  const text = t(reply.text);
   const [position, setPosition] = useState(0);
-  const complete = position >= reply.text.length;
+  const complete = position >= text.length;
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches) {
-      setPosition(reply.text.length);
+      setPosition(text.length);
       return;
     }
-    const step = Math.max(2, Math.ceil(reply.text.length / 90));
+    const step = Math.max(2, Math.ceil(text.length / 90));
     let written = 0;
     const timer = window.setInterval(() => {
       const scroll = thread.current;
       const follow = scroll && scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 40;
-      written = Math.min(written + step, reply.text.length);
+      written = Math.min(written + step, text.length);
       setPosition(written);
       if (follow) requestAnimationFrame(() => { scroll.scrollTop = scroll.scrollHeight; });
-      if (written === reply.text.length) window.clearInterval(timer);
+      if (written === text.length) window.clearInterval(timer);
     }, 34);
     return () => window.clearInterval(timer);
-  }, [reply.text, thread]);
+  }, [text, thread]);
 
   return <div className={styles.reply}>
-    {complete ? <p>{reply.text}</p> : <p aria-hidden="true">{reply.text.slice(0, position)}<span className={styles.caret} /></p>}
+    {complete ? <p>{text}</p> : <p aria-hidden="true">{text.slice(0, position)}<span className={styles.caret} /></p>}
     {complete && !!reply.links?.length && <ul>{reply.links.map(({ label, href }) => <li key={href}>
       {href.startsWith('https://') ?
-        <a href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a> :
-        <Link href={href} onClick={onNavigate}>{label} →</Link>}
+        <a href={href} target="_blank" rel="noopener noreferrer"><Text>{label}</Text> ↗</a> :
+        <Link href={href} onClick={onNavigate}><Text>{label}</Text> →</Link>}
     </li>)}</ul>}
   </div>;
 }
@@ -92,6 +95,7 @@ function playWelcomeChime() {
 }
 
 export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge & { liveChatUrl?: string }) {
+  const { t } = useLanguage();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const thread = useRef<HTMLDivElement>(null);
@@ -190,7 +194,7 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
   }
 
   return <>
-    <button className={styles.launcher} ref={launcher} type="button" aria-label="Abrir asistente" aria-haspopup="dialog"
+    <button className={styles.launcher} ref={launcher} type="button" aria-label={t('Abrir asistente')} aria-haspopup="dialog"
       onClick={() => {
         if (dialog.current?.open) { dialog.current.close(); return; }
         dialog.current?.show();
@@ -208,10 +212,10 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
       <div className={styles.panel}>
         <header className={styles.header}>
           <Image className={styles.mark} src={avatar} alt="YB Veltrix Solutions" width={54} height={54} unoptimized />
-          <div><h2 id="assistant-title">Asistente Veltrix</h2>
+          <div><h2 id="assistant-title"><Text>Asistente Veltrix</Text></h2>
             <p className={styles.availability}><span aria-hidden="true" />{localAI ? 'Disponible · IA local' : 'Disponible · Asistente automático'}</p>
           </div>
-          <button type="button" className={styles.sound} aria-label={muted ? 'Activar sonido' : 'Silenciar sonido'} onClick={() => {
+          <button type="button" className={styles.sound} aria-label={t(muted ? 'Activar sonido' : 'Silenciar sonido')} onClick={() => {
             const next = !muted;
             setMuted(next);
             try { window.localStorage.setItem('veltrix-chat-muted', String(next)); } catch { /* Keep the preference for this visit. */ }
@@ -222,7 +226,7 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
               {muted && <path d="M3 3l18 18" />}
             </svg>
           </button>
-          <button type="button" className={styles.close} aria-label="Cerrar asistente"
+          <button type="button" className={styles.close} aria-label={t('Cerrar asistente')}
             onClick={() => dialog.current?.close()}>×</button>
         </header>
         <Link className={styles.liveChat} href={liveChatUrl ?? '/contacto'}
@@ -234,26 +238,26 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
           <span aria-hidden="true">{liveChatUrl ? '↗' : '→'}</span>
         </Link>
         <details className={styles.directory} ref={directory}>
-          <summary>Explorar preguntas</summary>
+          <summary><Text>{"Explorar preguntas"}</Text></summary>
           <div className={styles.topicList}>
             {[...topicsByGroup].map(([group, questions]) => <details className={styles.topicGroup} key={group}>
-              <summary>{group}</summary>
+              <summary><Text>{group}</Text></summary>
               <ul>{questions.map(question => <li key={question}>
-                <button type="button" disabled={Boolean(pending)} onClick={() => void ask(question)}>{question}</button>
+                <button type="button" disabled={Boolean(pending)} onClick={() => void ask(question)}><Text>{question}</Text></button>
               </li>)}</ul>
             </details>)}
           </div>
         </details>
-        <div className={styles.thread} ref={thread} role="log" aria-label="Conversación" aria-relevant="additions">
+        <div className={styles.thread} ref={thread} role="log" aria-label={t('Conversación')} aria-relevant="additions">
           <div className={styles.welcome}>
-            <h3>¿En qué te puedo ayudar?</h3>
-            <p>{greeting}</p>
+            <h3><Text>¿En qué te puedo ayudar?</Text></h3>
+            <p><Text>{greeting}</Text></p>
           </div>
-          {history.length === 0 && !pending && <div className={styles.suggestions} role="group" aria-label="Preguntas sugeridas">
+          {history.length === 0 && !pending && <div className={styles.suggestions} role="group" aria-label={t('Preguntas sugeridas')}>
             {suggested.map(({ label, question, icon }) => <button key={question} type="button" onClick={() => void ask(question)}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65"
                 strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>
-              {label}<span aria-hidden="true">↗</span>
+              <Text>{label}</Text><span aria-hidden="true">↗</span>
             </button>)}
           </div>}
           {history.map(({ question, attachment, reply }, index) => <div className={styles.exchange} key={index}>
@@ -262,17 +266,17 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
           </div>)}
           {pending && <div className={styles.exchange}>
             <MessageBubble {...pending} />
-            <div className={styles.typing} role="status"><span aria-hidden="true"><i /><i /><i /></span> Escribiendo…</div>
+            <div className={styles.typing} role="status"><span aria-hidden="true"><i /><i /><i /></span> <Text>{"Escribiendo…"}</Text></div>
           </div>}
         </div>
         <form className={styles.form} onSubmit={submit}>
           {attachment && <div className={styles.attachment}>
             <Image src={attachment.url} alt="" width={34} height={34} unoptimized />
             <span>{attachment.name}</span>
-            <button type="button" aria-label="Quitar imagen" onClick={removeAttachment}>×</button>
+            <button type="button" aria-label={t('Quitar imagen')} onClick={removeAttachment}>×</button>
           </div>}
-          {fileError && <p className={styles.fileError} role="status">{fileError}</p>}
-          {emojiOpen && <div className={styles.emojis} role="group" aria-label="Emoticones">
+          {fileError && <p className={styles.fileError} role="status"><Text>{fileError}</Text></p>}
+          {emojiOpen && <div className={styles.emojis} role="group" aria-label={t('Emoticones')}>
             {emojis.map(emoji => <button key={emoji} type="button" onClick={() => {
               setDraft(value => `${value}${emoji}`.slice(0, 280));
               setEmojiOpen(false);
@@ -281,20 +285,20 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
           </div>}
           <div className={styles.composer}>
           <input ref={fileInput} type="file" accept={imageFormats.join(',')} hidden onChange={selectImage} />
-          <button type="button" className={styles.tool} aria-label="Adjuntar imagen" onClick={() => fileInput.current?.click()}>
+          <button type="button" className={styles.tool} aria-label={t('Adjuntar imagen')} onClick={() => fileInput.current?.click()}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 13 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l8-8m-3 9a1.3 1.3 0 0 0 2 2l6-6" /></svg>
           </button>
-          <button type="button" className={styles.tool} aria-label="Añadir emoticón" aria-expanded={emojiOpen}
+          <button type="button" className={styles.tool} aria-label={t('Añadir emoticón')} aria-expanded={emojiOpen}
             onClick={() => setEmojiOpen(value => !value)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 14q4 5 8 0M9 9h.01M15 9h.01" /></svg>
           </button>
           <input ref={input} value={draft} onChange={event => setDraft(event.target.value)}
-            aria-label="Tu pregunta" placeholder="Escribe tu pregunta…" maxLength={280} />
+            aria-label={t('Tu pregunta')} placeholder={t('Escribe tu pregunta…')} maxLength={280} />
           <button className={styles.send} type="submit" disabled={Boolean(pending) || (!draft.trim() && !attachment)}
-            aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></button>
+            aria-label={t('Enviar')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></button>
           </div>
         </form>
-        <footer className={styles.footer}>Las consultas y las imágenes se quedan en este navegador.</footer>
+        <footer className={styles.footer}><Text>Las consultas y las imágenes se quedan en este navegador.</Text></footer>
       </div>
     </dialog>
   </>;

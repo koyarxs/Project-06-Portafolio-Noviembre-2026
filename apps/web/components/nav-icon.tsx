@@ -1,4 +1,4 @@
-export type NavIconName = 'home' | 'stack' | 'services' | 'person' | 'career' | 'chat' | 'arrow' | 'chevron';
+export type NavIconName = 'home' | 'stack' | 'services' | 'person' | 'career' | 'chat' | 'arrow' | 'chevron' | 'globe';
 
 const paths: Record<NavIconName, string> = {
   home: 'm3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9',
@@ -9,6 +9,7 @@ const paths: Record<NavIconName, string> = {
   chat: 'M21 11a9 9 0 0 1-9 9 12 12 0 0 1-4-.7L3 21l1.7-5A9 9 0 1 1 21 11ZM8 11h.01M12 11h.01M16 11h.01',
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   chevron: 'm6 9 6 6 6-6',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z',
 };
 export function NavIcon({ name }: { name: NavIconName }) {
   return <svg className={`nav-icon nav-icon-${name}`} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;

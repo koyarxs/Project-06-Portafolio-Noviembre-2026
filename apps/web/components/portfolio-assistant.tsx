@@ -24,6 +24,5 @@ export function PortfolioAssistant() {
     repository: project.href,
     private: Boolean(project.private),
     site: project.site,
-    hasVideo: Boolean(project.video),
   }))} />;
 }

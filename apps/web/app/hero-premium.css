@@ -137,18 +137,17 @@
   top:calc(50% + var(--radius) * sin(var(--angle)));
   right:auto; width:160px; transform:translate(-50%,-50%);
 }
-.orbit-tech-7 { --angle:-122.727deg; animation-delay:.2s; }
-.orbit-tech-8 { --angle:-90deg; animation-delay:.35s; }
-.orbit-tech-9 { --angle:-57.273deg; animation-delay:.5s; }
+.orbit-tech-7 { --angle:-114deg; animation-delay:.2s; }
+.orbit-tech-8 { --angle:-69deg; animation-delay:.35s; }
 .orbit-tech-2 { --angle:-24.545deg; }.orbit-tech-4 { --angle:8.182deg; }
-.orbit-tech-6 { --angle:40.909deg; }.orbit-tech-11 { --angle:73.636deg; animation-delay:.95s; }
+.orbit-tech-6 { --angle:40.909deg; }.orbit-tech-9 { --angle:73.636deg; animation-delay:.95s; }
 .orbit-tech-10 { --angle:106.364deg; animation-delay:.8s; }.orbit-tech-5 { --angle:139.091deg; }
 .orbit-tech-3 { --angle:171.818deg; }.orbit-tech-1 { --angle:204.545deg; }
 .orbit-tech-card { gap:8px; }.orbit-logo { width:72px; height:72px; }
 .orbit-logo img { width:62px; height:62px; }
 .orbit-tech strong { font-size:15px; line-height:1.4; font-weight:750; color:#193656; text-wrap:balance; }
 .orbit-tech small { display:block; margin-bottom:4px; font-size:9px; line-height:1.4; letter-spacing:.07em; color:#546e8b; font-weight:650; }
-.orbit-tech-7 .orbit-logo,.orbit-tech-10 .orbit-logo { animation-delay:-1s; }.orbit-tech-8 .orbit-logo,.orbit-tech-11 .orbit-logo { animation-delay:-3s; }.orbit-tech-9 .orbit-logo { animation-delay:-5s; }
+.orbit-tech-7 .orbit-logo,.orbit-tech-10 .orbit-logo { animation-delay:-1s; }.orbit-tech-8 .orbit-logo,.orbit-tech-9 .orbit-logo { animation-delay:-3s; }
 .logo-amazonwebservices { width:90px; }.logo-amazonwebservices img { width:84px; height:64px; }
 .holo-platform { bottom:16%; }.signal-coordinate { top:auto; bottom:0; }
 .orbit-caption-row { position:relative; z-index:3; display:flex; justify-content:center; padding:36px 20px 12px; }

@@ -1,4 +1,5 @@
 'use client';
+import { Text } from './language-provider';
 
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
@@ -20,8 +21,8 @@ const format = (number: number) => String(number).padStart(2, '0');
 function CaptureImage({ capture, sizes, onLoad }: { capture: ProjectCapture; sizes: string; onLoad?: () => void }) {
   const [failed, setFailed] = useState(false);
   return failed ? <div className={styles.error}>
-    <p role="status">No se pudo cargar esta captura.</p>
-    <a href={capture.image} target="_blank" rel="noopener noreferrer">Abrir archivo original</a>
+    <p role="status"><Text>No se pudo cargar esta captura.</Text></p>
+    <a href={capture.image} target="_blank" rel="noopener noreferrer"><Text>{"Abrir archivo original"}</Text></a>
   </div> : <Image src={capture.image} alt={capture.alt ?? capture.caption}
     width={capture.width} height={capture.height} sizes={sizes}
     onLoad={onLoad} onError={() => setFailed(true)} />;
@@ -53,7 +54,7 @@ export function ProjectGallery({ captures, projectName, loop = true }: {
     return () => { document.body.style.overflow = previous; };
   }, [expanded]);
 
-  if (!capture) return <p>No hay capturas disponibles para este proyecto.</p>;
+  if (!capture) return <p><Text>No hay capturas disponibles para este proyecto.</Text></p>;
 
   function neighbor(from: number, step: -1 | 1) {
     const next = from + step;
@@ -117,7 +118,7 @@ export function ProjectGallery({ captures, projectName, loop = true }: {
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
           </svg>
-          Ampliar
+          <Text>{"Ampliar"}</Text>
         </button>
       </div>
       <div className={styles.layout} data-multiple={count > 1}>
@@ -140,11 +141,11 @@ export function ProjectGallery({ captures, projectName, loop = true }: {
           </li>)}
         </ul>}
       </div>
-      {controls}
+      <Text>{controls}</Text>
     </div>
     <div className={styles.caption} aria-live="polite" aria-atomic="true">
-      <div><strong>{capture.title}</strong><p>{capture.caption}</p></div>
-      <span><span className={styles.srOnly}>Captura </span>{position}</span>
+      <div><strong><Text>{capture.title}</Text></strong><p><Text>{capture.caption}</Text></p></div>
+      <span><span className={styles.srOnly}><Text>{"Captura"}</Text> </span>{position}</span>
     </div>
     <dialog ref={dialog} className={styles.dialog} aria-labelledby={modalTitle} onClose={() => {
       setExpanded(false);
@@ -152,10 +153,10 @@ export function ProjectGallery({ captures, projectName, loop = true }: {
       opener.current?.focus({ preventScroll: true });
     }}>
       <div className={styles.modalBar}>
-        <h3 id={modalTitle}>{projectName} · Capturas</h3>
+        <h3 id={modalTitle}>{projectName} <Text>{"· Capturas"}</Text></h3>
         <div>
           <button className={styles.expand} type="button" aria-pressed={zoom} onClick={() => setZoom(value => !value)}>Zoom</button>
-          <button ref={closeButton} className={styles.expand} type="button" onClick={() => dialog.current?.close()}>Cerrar</button>
+          <button ref={closeButton} className={styles.expand} type="button" onClick={() => dialog.current?.close()}><Text>{"Cerrar"}</Text></button>
         </div>
       </div>
       {expanded && <>
@@ -166,8 +167,8 @@ export function ProjectGallery({ captures, projectName, loop = true }: {
           <CaptureImage capture={capture} sizes={zoom ? '150vw' : '96vw'} />
         </div>
         <div className={styles.modalFooter}>
-          <p aria-live="polite" aria-atomic="true">{capture.title} <span>· {position}</span></p>
-          {controls}
+          <p aria-live="polite" aria-atomic="true"><Text>{capture.title}</Text> <span>· {position}</span></p>
+          <Text>{controls}</Text>
         </div>
       </>}
     </dialog>

@@ -1,0 +1,136 @@
+.section {
+  padding-block: clamp(32px, 4.8vw, 58px);
+  scroll-margin-block-start: 24px;
+  background: radial-gradient(ellipse at 18% 0, #edf5fd, transparent 65%), #fff;
+  color: #122d4e;
+}
+
+.inner {
+  width: var(--portfolio-content-width);
+  margin-inline: auto;
+}
+
+.inner h2 {
+  margin: 0 0 clamp(20px, 3vw, 30px);
+  font-size: clamp(1.42rem, 2.6vw, 2rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -.034em;
+  text-wrap: balance;
+}
+
+.inner h2::after {
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-block-start: 12px;
+  border-radius: 2px;
+  background: #4580b9;
+  content: '';
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  --marker-ink: #245a8d;
+  --marker-surface: #eaf3fd;
+  --marker-edge: #d4e4f4;
+  overflow: hidden;
+  border: 1px solid #dbe6f1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 9px 22px #19375b0b;
+}
+
+.stage:nth-child(2) {
+  --marker-ink: #3c528b;
+  --marker-surface: #edf0fb;
+  --marker-edge: #dce3f6;
+}
+
+.stage:last-child {
+  --marker-ink: #216763;
+  --marker-surface: #eaf6f3;
+  --marker-edge: #cfe7e0;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  background: #dbe8f3;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.copy {
+  padding: clamp(13px, 1.6vw, 20px);
+}
+
+.stageHeading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block-end: 8px;
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--marker-edge);
+  border-radius: 9px;
+  background: var(--marker-surface);
+  color: var(--marker-ink);
+}
+
+.marker svg { width: 17px; height: 17px; }
+
+.stage h3 {
+  margin: 0;
+  font-size: 1.025rem;
+  line-height: 1.28;
+  font-weight: 760;
+}
+
+.stage p {
+  max-width: 54ch;
+  margin: 0;
+  color: #455e77;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo img { transition: transform .4s ease; }
+  .stage:hover .photo img { transform: scale(1.045); }
+}
+
+@media (max-width: 900px) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 620px) and (max-width: 900px) {
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, .52fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .photo {
+    align-self: stretch;
+    min-height: 128px;
+    aspect-ratio: auto;
+  }
+}

@@ -30,14 +30,13 @@ export const assistantSiteTopics: readonly AssistantTopic[] = [
     group: 'Historia y trayectoria', question: '¿En qué trabaja Yerko actualmente?',
     terms: ['en que trabaja', 'en que trabajas', 'trabajo actual', 'cargos actuales', 'a que te dedicas'],
     reply: {
-      text: `La trayectoria publicada registra a Yerko como ${founder.role} de ${founder.company} (${founder.period}) y ${careerExperience[0].role} en ${careerExperience[0].company} (${careerExperience[0].period}). ${careerExperience[0].summary}`,
+      text: `Yerko lidera ${founder.company} como ${founder.role} (${founder.period}). ${founder.description}`,
       links: [careerLink, profileLink],
     },
   },
   ...careerExperience.map(role => ({
     group: 'Historia y trayectoria', question: `¿Qué hizo Yerko en ${role.company}?`,
     terms: [role.company, ...({
-      outlier: ['Outlier', 'revisión de código generado por IA'],
       reimpact: ['Reimpact'],
       belator: ['Belator'],
       'tic-services': ['TIC Services', 'Gustavo Fricke', 'soporte hospitalario'],
@@ -69,7 +68,7 @@ export const assistantSiteTopics: readonly AssistantTopic[] = [
     terms: ['yb veltrix solutions', 'veltrix solutions', 'quien fundo veltrix', 'cuando fundaste', 'fundador de veltrix', 'quien fundo', 'tu empresa', 'tu marca', 'que es veltrix'],
     reply: {
       text: `Yerko es ${founder.role} de ${founder.company} desde julio de 2025. ${founder.description}`,
-      links: [{ label: 'Ver Liderazgo', href: '/experiencia#liderazgo' }, servicesLink],
+      links: [servicesLink],
     },
   },
   {
@@ -90,8 +89,8 @@ export const assistantSiteTopics: readonly AssistantTopic[] = [
   },
   {
     group: 'Tecnologías y laboratorios', question: '¿Qué plataformas cloud aparecen en el sitio?',
-    terms: ['cloud', 'aws', 'azure', 'gcp', 'google cloud', 'computacion en la nube'],
-    reply: { text: `El perfil documenta estos usos previstos para plataformas cloud:\n${cloudPlatforms.map(platform => `• ${platform.name}. ${platform.plannedUse}`).join('\n')}`, links: [stackLink] },
+    terms: ['cloud', 'cloudflare', 'netlify', 'computacion en la nube'],
+    reply: { text: `Estas son las plataformas de nube de Mi stack:\n${cloudPlatforms.map(platform => `• ${platform.name}. ${platform.text}`).join('\n')}`, links: [stackLink] },
   },
   ...technologyGroups.map(group => ({
     group: 'Tecnologías y laboratorios', question: `¿Qué usa Yerko en ${group.title}?`,

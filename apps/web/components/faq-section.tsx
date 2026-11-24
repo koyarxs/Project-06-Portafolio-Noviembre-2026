@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { AnimatedText, Text } from './language-provider';
 import Link from 'next/link';
 import { Arrow } from './icons';
 import styles from './faq-section.module.css';
@@ -51,9 +51,9 @@ export function FaqSection() {
             <path d="M22 23h14m-14 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </div>
-        <h2 id="faq-title">Preguntas <span>frecuentes</span></h2>
-        <p>Lo que conviene conversar antes de empezar un proyecto.</p>
-        <Link href="/contacto" className={styles.contact}>Cuéntame tu idea <Arrow diagonal /></Link>
+        <h2 id="faq-title"><Text>Preguntas</Text> <span><Text>frecuentes</Text></span></h2>
+        <p><Text>Lo que conviene conversar antes de empezar un proyecto.</Text></p>
+        <Link href="/contacto" className={styles.contact}><Text>Cuéntame tu idea</Text> <Arrow diagonal /></Link>
       </div>
       <div className={styles.questions}>
         {questions.map((item, index) => <details key={item.question}>
@@ -63,7 +63,7 @@ export function FaqSection() {
                 <path d={questionIcons[index]} />
               </svg>
             </span>
-            <span>{item.question}</span>
+            <span><Text>{item.question}</Text></span>
             <span className={styles.toggle} aria-hidden="true" />
           </summary>
           <div className={styles.answer}>
@@ -73,9 +73,8 @@ export function FaqSection() {
                 <path d="M18 13c.4 2.4 1.6 3.6 4 4-2.4.4-3.6 1.6-4 4-.4-2.4-1.6-3.6-4-4 2.4-.4 3.6-1.6 4-4Z" fill="currentColor" />
               </svg>
             </span>
-            <p>{item.answer.split(' ').map((word, wordIndex) => <span key={wordIndex} className={styles.word}
-              style={{ '--word-index': wordIndex } as CSSProperties}>{word}{' '}</span>)}</p>
-            {'href' in item && <Link href={item.href}>Explorar el portafolio <Arrow /></Link>}
+            <p><AnimatedText source={item.answer} className={styles.word} indexProperty="--word-index" /></p>
+            {'href' in item && <Link href={item.href}><Text>Explorar el portafolio</Text> <Arrow /></Link>}
           </div>
         </details>)}
       </div>

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Text } from '../components/language-provider';
 import Image from 'next/image';
 import { PortfolioSection } from '../components/public-work';
 import { TechnologyStack } from '../components/technology-stack';
@@ -6,8 +6,11 @@ import { TechnologyCarousel } from '../components/technology-carousel';
 import { DigitalFireworks } from '../components/digital-fireworks';
 import { DeveloperAvatar } from '../components/developer-avatar';
 import { HeroSequence } from '../components/hero-sequence';
-import { HeroActions } from '../components/hero-actions';
+import { HeroActions, HeroRole } from '../components/hero-actions';
 import { FaqSection } from '../components/faq-section';
+import { HomeServices } from '../components/home-services';
+import { ProjectProcess } from '../components/project-process';
+import { cloudPlatforms } from '../lib/professional-profile';
 import { homeMetadata } from '../lib/seo';
 export const metadata = homeMetadata;
 export default function Home() {
@@ -16,9 +19,9 @@ export default function Home() {
    <DigitalFireworks /><div className="aurora aurora-mint" aria-hidden="true" /><div className="aurora aurora-violet" aria-hidden="true" />
    <HeroSequence>
    <div className="orbit-intro">
-     <h1 id="hero-title"><span className="hero-greeting">Hola, soy Yerko.</span>{' '}Desarrollador <em>Full Stack</em></h1>
-     <p className="hero-degree">Ingeniero en Computación e Informática</p>
-     <p className="hero-tagline">Desarrollo aplicaciones web con React, Next.js y TypeScript. Construyo APIs con NestJS y conecto sus datos con PostgreSQL.</p>
+     <h1 id="hero-title"><span className="hero-greeting"><Text>Hola, soy Yerko.</Text></span>{' '}<HeroRole /></h1>
+     <p className="hero-degree"><Text>Ingeniero en Computación e Informática</Text></p>
+     <p className="hero-tagline"><Text>Desarrollo aplicaciones web con React, Next.js y TypeScript. Construyo APIs con NestJS y conecto sus datos con PostgreSQL.</Text></p>
      <DeveloperAvatar />
      <HeroActions />
    </div>
@@ -38,15 +41,13 @@ export default function Home() {
          ['react', 'React', 'Interfaces'], ['typescript', 'TypeScript', 'Lenguaje'],
          ['nextjs', 'Next.js', 'Frontend'], ['nestjs', 'NestJS', 'Backend'],
          ['nodejs', 'Node.js', 'Servidor'], ['postgresql', 'PostgreSQL', 'Datos'],
-         ['amazonwebservices', 'Amazon Web Services', 'Cloud · AWS'],
-         ['azure', 'Microsoft Azure', 'Cloud · Azure'],
-         ['googlecloud', 'Google Cloud Platform', 'Cloud · GCP'],
+         ...cloudPlatforms.map(({ logo, name }) => [logo, name, 'Nube']),
          ['prisma', 'Prisma ORM', 'Acceso a datos'], ['docker', 'Docker', 'Contenedores'],
-       ].map(([id, name, category], index) => <li className={`orbit-tech orbit-tech-${index + 1}`} style={{ animationDelay: `${2.5 + index * .14}s` }} key={id}><div className="orbit-tech-card"><span className={`orbit-logo logo-${id}`}><Image src={`/images/stack/${id}.svg`} alt="" width={80} height={80} unoptimized /></span><span><small>{category}</small><strong>{name}</strong></span></div></li>)}
+       ].map(([id, name, category], index) => <li className={`orbit-tech orbit-tech-${index + 1}`} style={{ animationDelay: `${2.5 + index * .14}s` }} key={id}><div className="orbit-tech-card"><span className={`orbit-logo logo-${id}`}><Image src={`/images/stack/${id}.svg`} alt="" width={80} height={80} unoptimized /></span><span><small><Text>{category}</Text></small><strong>{name}</strong></span></div></li>)}
      </ul>
-     <div className="signal-coordinate signal-coordinate-left" aria-hidden="true">01 / CREATIVE ENGINEERING<span>DISEÑO + DESARROLLO</span></div><div className="signal-coordinate signal-coordinate-right" aria-hidden="true">02 / DIGITAL EXPERIENCES<span>DE LA IDEA AL PRODUCTO</span></div>
+     <div className="signal-coordinate signal-coordinate-left" aria-hidden="true">01 / CREATIVE ENGINEERING<span><Text>DISEÑO + DESARROLLO</Text></span></div><div className="signal-coordinate signal-coordinate-right" aria-hidden="true">02 / DIGITAL EXPERIENCES<span><Text>DE LA IDEA AL PRODUCTO</Text></span></div>
    </div>
-   <div className="orbit-caption-row"><div className="orbit-caption"><span aria-hidden="true">✳</span> Curiosidad que se convierte en código.</div></div>
+   <div className="orbit-caption-row"><div className="orbit-caption"><span aria-hidden="true">✳</span> <Text>Curiosidad que se convierte en código.</Text></div></div>
    </div>
    </HeroSequence>
  </section>
@@ -55,9 +56,11 @@ export default function Home() {
  <hr className="home-section-divider" aria-hidden="true" />
  <TechnologyStack />
  <hr className="home-section-divider" aria-hidden="true" />
+ <HomeServices />
+ <hr className="home-section-divider" aria-hidden="true" />
  <PortfolioSection />
  <hr className="home-section-divider" aria-hidden="true" />
- <section className="blue-about"><div className="site-width blue-about-grid"><div><p className="blue-eyebrow">UN POCO SOBRE MÍ</p><h2>Me gusta entender<br />cómo encaja <span>todo.</span></h2></div><div><p>Soy Yerko, Ingeniero en Computación e Informática y Licenciado en Ingeniería por la Universidad Andrés Bello, con más de 4 años de experiencia profesional en TI.</p><p>Como fundador de YB Veltrix Solutions, desarrollo aplicaciones web, soluciones empresariales y plataformas SaaS. Conecto frontend, backend, datos y testing con prácticas DevOps, poniendo el foco en seguridad y escalabilidad.</p><Link href="/sobre-mi" className="text-link">Conocer mi perfil ↗</Link></div></div></section>
+ <ProjectProcess />
  <hr className="home-section-divider" aria-hidden="true" />
  <FaqSection />
  </>;

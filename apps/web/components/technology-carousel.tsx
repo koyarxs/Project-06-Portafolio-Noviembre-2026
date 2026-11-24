@@ -1,4 +1,5 @@
 'use client';
+import { Text } from './language-provider';
 
 import Image from 'next/image';
 import { useState } from 'react';
@@ -18,10 +19,10 @@ export function TechnologyCarousel() {
 
   return <section className={styles.section} aria-labelledby="technology-carousel-title">
     <header className={styles.heading}>
-      <h2 id="technology-carousel-title">Tecnologías que uso</h2>
+      <h2 id="technology-carousel-title"><Text>Tecnologías que uso</Text></h2>
       <button className={styles.control} type="button" onClick={() => setPaused(!paused)}
         aria-controls="technology-carousel-track">
-        {paused ? 'Reanudar' : 'Pausar'} <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
+        <Text>{paused ? 'Reanudar' : 'Pausar'}</Text> <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
       </button>
     </header>
     <div className={styles.viewport} data-paused={paused}>

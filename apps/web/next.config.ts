@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import { fileURLToPath } from 'node:url';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 
 const hosts = (process.env.IMAGE_HOSTS ?? '').split(',').map(host => host.trim()).filter(Boolean);
 const workerBuild = process.env.PORTFOLIO_WORKER_BUILD === '1';
@@ -26,4 +27,10 @@ const config: NextConfig = {
     ] }];
   },
 };
-export default config;
+export default async function nextConfig(phase: string) {
+  if (phase === PHASE_DEVELOPMENT_SERVER) {
+    const { initOpenNextCloudflareForDev } = await import('@opennextjs/cloudflare');
+    await initOpenNextCloudflareForDev();
+  }
+  return config;
+}

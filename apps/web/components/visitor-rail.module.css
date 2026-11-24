@@ -49,12 +49,12 @@
 .views { --rail-ink: #438cf1; --rail-glint: #b4ddff; --rail-depth: #174f9f; }
 .likes { --rail-ink: #e95789; --rail-glint: #ffb5cf; --rail-depth: #9f2451; cursor: pointer; }
 
-.circle:hover:not(:disabled) > svg, .circle:focus-visible > svg {
+.circle:hover:not([aria-disabled='true']) > svg, .circle:focus-visible > svg {
   transform: translateY(-3px) rotate(-7deg);
 }
 
 .circle:focus-visible { outline: 2px solid #215da5; outline-offset: 2px; border-radius: 50%; }
-.likes:disabled { cursor: default; }
+.likes[aria-disabled='true'] { cursor: default; }
 .likes[aria-pressed='true'] { --rail-ink: #ef4c83; }
 .eyeShape { fill: #edf7ff; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .heartShape { fill: #fff0f5; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
@@ -123,5 +123,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .circle > svg, .tooltip { transition: none; }
-  .circle:hover:not(:disabled) > svg, .circle:focus-visible > svg { transform: none; }
+  .circle:hover:not([aria-disabled='true']) > svg, .circle:focus-visible > svg { transform: none; }
 }

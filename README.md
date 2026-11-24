@@ -2,21 +2,23 @@
 
 Portafolio profesional de **Yerko Andrés Barrera Pantoja**, Ingeniero en Computación e Informática y Licenciado en Ingeniería por la Universidad Andrés Bello. Experiencia, proyectos y tecnologías de desarrollo Full Stack, reunidos en una aplicación con **Next.js, NestJS y PostgreSQL**.
 
-[GitHub](https://github.com/koyarxs) · [LinkedIn](https://www.linkedin.com/in/yerko-andr%C3%A9s-barrera-pantoja-a82821123/) · [Documentación del frontend](docs/frontend.md)
+[Portafolio en línea](https://veltrix.bpyerko.workers.dev/) · [GitHub](https://github.com/koyarxs) · [LinkedIn](https://www.linkedin.com/in/yerko-andr%C3%A9s-barrera-pantoja-a82821123/) · [Documentación del frontend](docs/frontend.md)
 
 ![Portada y navegación de YB Veltrix Solutions](docs/images/actual-inicio.jpg)
 
 ## Estado actual
 
-Actualizado el **20 de noviembre de 2026**. Desarrollo local; este repositorio no acredita un despliegue de producción. El frontend editorial puede consultarse sin backend; las funciones de comunidad, visitas y administración requieren la API, PostgreSQL y su configuración.
+Actualizado el **23 de noviembre de 2026**. El frontend se publica en Cloudflare Workers. La portada, los destacados y el perfil usan contenido editorial. Los contadores públicos y la agenda usan Cloudflare D1. El catálogo conectado y las funciones de comunidad y moderación requieren NestJS y PostgreSQL.
 
 ## Secciones del portafolio
 
-- **Inicio y navegación** con portada animada, avatar, carrusel de tecnologías, accesos de visitante y un pie de página con contacto y navegación.
-- **Proyectos** con filtros en la portada y fichas individuales. Las fichas reúnen descripción, capturas, tecnologías y videos cuando están disponibles.
-- **Perfil, trayectoria y servicios** con la experiencia profesional, títulos, cursos, certificaciones y áreas de trabajo de YB Veltrix Solutions.
+- **Inicio y navegación** con portada animada, stack, menú móvil desplegable y selector de español, inglés y portugués de Brasil.
+- **Proyectos** con filtros, capturas en marcos de monitor y accesos a los repositorios o sitios publicados.
+- **Servicios y proceso de trabajo** con ilustraciones y explicaciones del alcance de cada servicio, desde la primera conversación hasta la entrega.
+- **Sobre mí y trayectoria** con relato profesional, fortalezas, línea de tiempo de experiencia y formación, títulos, idiomas y credenciales.
+- **Contacto y agendamiento** con canales profesionales, formulario compatible con Turnstile y agenda con zonas horarias, motivos de reunión, teléfonos internacionales y comprobante PDF. El correo se habilita con un remitente verificado en Resend.
 - **Preguntas frecuentes y Asistente Veltrix** con respuestas sobre proyectos, servicios, tecnologías y contacto. El chat puede usar el modelo local del navegador para reconocer consultas cuando está disponible y admite un enlace opcional de atención humana mediante `TAWK_DIRECT_CHAT_URL`.
-- **Visitas y Me gusta** con contadores persistentes en la barra lateral. La API de comunidad conserva comentarios, respuestas, reacciones, adjuntos, reportes y moderación.
+- **Visitas y Me gusta** con contadores persistentes de navegadores únicos y un voto activo por navegador. La API de comunidad conserva comentarios, respuestas, reacciones, adjuntos, reportes y moderación.
 
 ## Capturas de la versión actual
 
@@ -24,15 +26,21 @@ Actualizado el **20 de noviembre de 2026**. Desarrollo local; este repositorio n
 | --- | --- |
 | Carrusel de tecnologías | ![Carrusel de tecnologías](docs/images/actual-carrusel.jpg) |
 | Stack tecnológico | ![Stack tecnológico](docs/images/actual-stack.jpg) |
+| Servicios en el inicio | ![Servicios de Veltrix con sus ilustraciones](docs/images/actual-servicios-inicio.jpg) |
 | Galería de proyectos | ![Galería de proyectos destacados](docs/images/actual-proyectos.jpg) |
+| Proceso de trabajo | ![De la primera conversación a la entrega](docs/images/actual-proceso.jpg) |
 | Sobre mí | ![Página Sobre mí](docs/images/actual-sobre-mi.jpg) |
-| Trayectoria | ![Página Trayectoria](docs/images/actual-trayectoria.jpg) |
-| Servicios | ![Página de servicios](docs/images/actual-servicios.jpg) |
+| Fortalezas | ![Fortalezas profesionales](docs/images/actual-fortalezas.jpg) |
+| Trayectoria | ![Encabezado de Trayectoria](docs/images/actual-trayectoria.jpg) |
+| Experiencia y formación | [Ver línea de tiempo](docs/images/actual-linea-de-tiempo.jpg) · [Ver idiomas](docs/images/actual-idiomas.jpg) |
+| Contacto | ![Redes profesionales y formulario de contacto](docs/images/actual-contacto.jpg) |
+| Agenda | ![Calendario y horas de reunión disponibles](docs/images/actual-agenda.jpg) · [Formulario de reserva y selector de país](docs/images/actual-agenda-datos.jpg) |
+| Página de Servicios | [Ver detalle de servicios](docs/images/actual-servicios.jpg) |
 | Preguntas frecuentes | ![Preguntas frecuentes](docs/images/actual-preguntas.jpg) |
 | Asistente Veltrix | ![Asistente Veltrix abierto](docs/images/actual-asistente.jpg) |
 | Pie de página | ![Pie de página de Veltrix](docs/images/actual-footer.jpg) |
 
-[Ver portada móvil](docs/images/actual-movil.jpg)
+[Portada móvil](docs/images/actual-movil.jpg) · [Menú móvil con Servicios](docs/images/actual-menu-movil.jpg) · [Selector de idioma](docs/images/actual-selector-idioma.jpg)
 
 ## Proyectos destacados
 
@@ -43,7 +51,7 @@ Actualizado el **20 de noviembre de 2026**. Desarrollo local; este repositorio n
 | **FraudShield** | Análisis de transacciones CSV y clasificación de riesgo; proyecto de título | Next.js · NestJS · Prisma | [Repositorio](https://github.com/koyarxs/Project-01-FraudShield-Septiembre-2026) · [Captura](docs/images/actual-fraudshield.jpg) |
 | **Falta Uno** | Plataforma deportiva colaborativa con Jean Paul Gómez; en desarrollo | Angular · NestJS · PostgreSQL | [Repositorio](https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026) · [Captura](docs/images/actual-falta-uno.jpg) |
 | **FlyMaster** | Sitio de servicios con drones y formación para pilotos | Next.js · React · NestJS · PostgreSQL | [Sitio](https://flymaster.cl) · [Repositorio privado](https://github.com/koyarxs/Project-02-FlyMaster-Octubre-2026) · [Captura](docs/images/actual-flymaster.jpg) |
-| **Portafolio profesional** | Sitio de YB Veltrix Solutions, con comunidad y panel de moderación | Next.js · NestJS · PostgreSQL | [Captura](docs/images/actual-portafolio.jpg) |
+| **Portafolio profesional** | Sitio de YB Veltrix Solutions con trayectoria, proyectos, agenda y contadores | Next.js · Cloudflare Workers · D1 · NestJS · PostgreSQL | [Captura](docs/images/actual-inicio.jpg) |
 
 El enlace al repositorio privado de FlyMaster requiere autorización; no se publica su código en este portafolio. Los destacados editoriales se publican en `/proyectos/destacados/[slug]`. Sus datos y fichas se mantienen en `apps/web/lib/owner.ts`, `apps/web/lib/featured-project-stories.ts` y `apps/web/components/public-work.tsx`. El catálogo conectado a la API se consulta en `/proyectos`.
 
@@ -52,6 +60,7 @@ El enlace al repositorio privado de FlyMaster requiere autorización; no se publ
 | Capa | Tecnologías |
 | --- | --- |
 | Frontend | Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · CSS Modules |
+| Despliegue y funciones del sitio | Cloudflare Workers · OpenNext · Wrangler · D1 para agenda y contadores · Turnstile para formularios |
 | Backend | Node.js 24 · NestJS 12 · Express · validación de DTOs · Helmet · límites de solicitudes |
 | Persistencia | PostgreSQL 18 · Prisma ORM 7 · adaptador PostgreSQL · migraciones SQL |
 | Comunidad | BFF de Next.js · identidad anónima firmada · cookies HttpOnly · procesamiento de imágenes con sharp |
@@ -123,11 +132,11 @@ npm run community:configure
 
 El asistente local prepara las variables necesarias; consultar [la guía de comunidad](docs/portfolio-community.md) antes de habilitarla. El panel está en `/admin/community`. No hay una cuenta administrativa predeterminada y el acceso permanece deshabilitado si falta su configuración.
 
-- El navegador pasa por las rutas BFF `/api/visitors`, `/api/community` y `/api/community-admin`.
+- La comunidad usa las rutas BFF `/api/community` y `/api/community-admin`.
 - Las claves del propietario y los secretos de firma permanecen en el servidor.
 - Las imágenes se validan, procesan y sirven con comprobaciones de acceso.
 - La moderación incluye aprobación, ocultación, eliminación recuperable, fijado, respuestas del propietario, reportes y bloqueo de participantes.
-- La portada muestra visitas y Me gusta. Los contadores representan navegadores.
+- La barra pública usa `/api/engagement`. Los recuentos en D1 comienzan cuando se activa el contador y representan navegadores.
 
 No versionar `.env`, archivos de datos, medios locales de usuarios ni credenciales. El esquema y las migraciones sí se incluyen. No eliminar volúmenes para solucionar incidencias de conexión.
 

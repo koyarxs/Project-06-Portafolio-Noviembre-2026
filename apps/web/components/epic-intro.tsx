@@ -1,4 +1,5 @@
 'use client';
+import { Text } from './language-provider';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -53,10 +54,10 @@ export function EpicIntro() {
 
   return <div className={`epic-intro${leaving ? ' epic-intro-leaving' : ''}`} role="dialog" aria-modal="true" aria-label="Bienvenido a Veltrix Solutions" onKeyDown={event => { if (event.key === 'Escape') setActive(false); }}>
     <div className="intro-grid" aria-hidden="true" />
-    <button ref={skipRef} className="intro-skip" onClick={() => setActive(false)}>Saltar intro <span aria-hidden="true">↗</span></button>
+    <button ref={skipRef} className="intro-skip" onClick={() => setActive(false)}><Text>{"Saltar intro"}</Text> <span aria-hidden="true">↗</span></button>
     <div className="intro-scene">
       <div className="intro-brand"><span className="intro-logo" aria-hidden="true" /><span>VELTRIX<small>SOLUTIONS</small></span></div>
-      <p className="intro-eyebrow">DE LA IDEA AL CÓDIGO. DEL CÓDIGO AL MUNDO.</p>
+      <p className="intro-eyebrow"><Text>DE LA IDEA AL CÓDIGO. DEL CÓDIGO AL MUNDO.</Text></p>
       <div className="intro-operator" aria-hidden="true">
         <div className="intro-orbit" />
         <span className="intro-code intro-code-left">&lt;build /&gt;<br />system.init()<br />ideas → reality</span>
@@ -75,10 +76,10 @@ export function EpicIntro() {
           <path d="M157 302h166" stroke="#6ab4ef" strokeWidth="4" strokeLinecap="round" />
         </svg>
       </div>
-      <div className="intro-load-heading"><span>{complete ? 'SISTEMA EN LÍNEA' : 'SECUENCIA DE INICIO'}</span><strong>{String(progress).padStart(2, '0')}<small>%</small></strong></div>
+      <div className="intro-load-heading"><span><Text>{complete ? 'SISTEMA EN LÍNEA' : 'SECUENCIA DE INICIO'}</Text></span><strong>{String(progress).padStart(2, '0')}<small>%</small></strong></div>
       <div className="intro-progress" role="progressbar" aria-label="Animación de inicio" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
-      <p className={`intro-status${complete ? ' intro-success' : ''}`} role="status">{complete ? '✓ ' : '> '}{status}</p>
-      <p className="intro-footnote">{complete ? 'Bienvenido. Lo que viene, se construye.' : 'CREATIVIDAD HUMANA · INGENIERÍA SIN LÍMITES'}</p>
+      <p className={`intro-status${complete ? ' intro-success' : ''}`} role="status">{complete ? '✓ ' : '> '}<Text>{status}</Text></p>
+      <p className="intro-footnote"><Text>{complete ? 'Bienvenido. Lo que viene, se construye.' : 'CREATIVIDAD HUMANA · INGENIERÍA SIN LÍMITES'}</Text></p>
     </div>
   </div>;
 }

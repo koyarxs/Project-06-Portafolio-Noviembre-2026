@@ -4,7 +4,7 @@ export type AssistantProject = {
   name: string; alias: string; slug: string; description: string; technical: string; context: string;
   status: { id: string; label: string; newInPortfolio?: boolean };
   layers: readonly { label: string; technologies: readonly string[] }[];
-  repository: string; private: boolean; site?: string; hasVideo: boolean;
+  repository: string; private: boolean; site?: string;
 };
 export type AssistantKnowledge = {
   projects: readonly AssistantProject[];
@@ -16,8 +16,7 @@ export type AssistantKnowledge = {
 const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (text: string, term: string) => ` ${text} `.includes(` ${normalize(term)} `);
-const detailUrl = (project: AssistantProject) => `/proyectos/destacados/${project.slug}`;
-const projectLink = (project: AssistantProject, hash = '') => ({ label: project.name, href: detailUrl(project) + hash });
+const projectLink = (project: AssistantProject) => ({ label: project.name, href: project.private && project.site ? project.site : project.repository });
 const contact = { label: 'Ir a Contacto', href: '/contacto' };
 const portfolio = { label: 'Ver Portafolio Profesional', href: '/#portafolio' };
 const stack = { label: 'Ver Mi stack', href: '/#stack' };
@@ -65,28 +64,23 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
   if (mentioned.length === 1) {
     const [project] = mentioned;
     let reply: AssistantReply = { text: `${project.description}\n\nEstado: ${project.status.label}.`, links: [projectLink(project)] };
-    if (video) reply = {
-      text: project.hasVideo ? `${project.name} tiene un recorrido grabado en su ficha.` :
-        `El video de ${project.name} está pendiente. Puedes revisar la evidencia disponible en su ficha.`,
-      links: [projectLink(project, project.hasVideo ? '#video' : '#capturas')],
-    };
-    else if (evidence) reply = { text: `Ve a la sección de evidencia de ${project.name} para revisar sus capturas o esquema técnico.`, links: [projectLink(project, '#capturas')] };
+    if (video || evidence) reply = { text: 'Puedes revisar el proyecto en el enlace disponible.', links: [projectLink(project)] };
     else if (github) reply = { text: project.private ? `El repositorio de ${project.name} requiere acceso.` : `Repositorio de ${project.name}.`, links: [{ label: 'Abrir GitHub', href: project.repository }] };
-    else if (tech) reply = { text: project.layers.map(layer => `${layer.label}: ${layer.technologies.join(', ')}`).join('\n\n'), links: [projectLink(project, '#tecnologias')] };
+    else if (tech) reply = { text: project.layers.map(layer => `${layer.label}: ${layer.technologies.join(', ')}`).join('\n\n'), links: [projectLink(project)] };
     else if (has(/como funciona|arquitectura|flujo|como (?:lo |se )?hic|implement/)) reply = {
-      text: `${project.description}\n\n${project.technical}`, links: [projectLink(project, '#descripcion')],
+      text: `${project.description}\n\n${project.technical}`, links: [projectLink(project)],
     };
     else if (has(/para quien|a quien|cliente|equipo|usuarios?/)) reply = {
-      text: `${project.description}\n\n${project.context}`, links: [projectLink(project, '#descripcion')],
+      text: `${project.description}\n\n${project.context}`, links: [projectLink(project)],
     };
-    else if (site) reply = project.site ? { text: `Puedes visitar ${project.name} aquí.`, links: [{ label: 'Abrir sitio', href: project.site }, projectLink(project)] } :
-      { text: `La ficha de ${project.name} reúne su estado y evidencia disponible.`, links: [projectLink(project)] };
+    else if (site) reply = project.site ? { text: `Puedes visitar ${project.name} aquí.`, links: [{ label: 'Abrir sitio', href: project.site }] } :
+      { text: `Puedes consultar ${project.name} en su repositorio.`, links: [projectLink(project)] };
     else if (status) reply = { text: `${project.name}: ${project.status.label}.`, links: [projectLink(project)] };
     return { reply, project: project.slug };
   }
   if (mentioned.length > 1) return { reply: {
     text: mentioned.map(project => `${project.name} · ${project.status.label}\n${tech ? project.technical : project.description}`).join('\n\n'),
-    links: mentioned.map(project => projectLink(project, tech ? '#tecnologias' : '')),
+    links: mentioned.map(project => projectLink(project)),
   } };
 
   const result = (text: string, links?: AssistantReply['links']) => ({ reply: { text, links } });
@@ -103,10 +97,7 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
   const topic = exact ?? match;
   if (topic) return { reply: topic.reply };
   if (has(/trayectoria|experiencia|estudios|certific|formacion|universidad|quien es yerko|sobre mi/)) return result('Yerko Barrera es Ingeniero en Computación e Informática. En Trayectoria puedes revisar su experiencia, formación y credenciales.', [{ label: 'Ver Trayectoria', href: '/experiencia' }, profile]);
-  if (video || evidence) {
-    const available = video ? projects.filter(project => project.hasVideo) : projects;
-    return result(video ? `Hay ${available.length} recorridos en video disponibles.` : 'Las fichas reúnen capturas y esquemas técnicos de los proyectos.', available.map(project => projectLink(project, video ? '#video' : '#capturas')));
-  }
+  if (video || evidence) return result('Puedes consultar los proyectos en sus repositorios o sitios publicados.', projects.map(projectLink));
   if (status || has(/\bnuevos?\b/)) {
     const id = has(/terminad|completad|publicad/) ? 'complete' : has(/pendient/) ? 'pending' : has(/desarrollo/) ? 'development' : '';
     const available = has(/\bnuevos?\b/) ? projects.filter(project => project.status.newInPortfolio) : projects.filter(project => !id || project.status.id === id);
@@ -121,7 +112,7 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
   if (requested) {
     const target = normalize(technologyAliases[requested] ?? requested);
     const usedIn = projects.filter(project => project.layers.some(layer => layer.technologies.some(name => contains(normalize(name), target))));
-    if (usedIn.length) return result(`Tecnología documentada en ${usedIn.length} proyecto${usedIn.length === 1 ? '' : 's'}. Puedes revisar el stack completo de cada uno aquí.`, usedIn.map(project => projectLink(project, '#tecnologias')));
+    if (usedIn.length) return result(`Tecnología documentada en ${usedIn.length} proyecto${usedIn.length === 1 ? '' : 's'}. Puedes revisar el stack completo de cada uno aquí.`, usedIn.map(project => projectLink(project)));
   }
   if (tech) return result('Mi stack reúne frontend, backend, bases de datos, pruebas, DevOps, seguridad, herramientas y cloud. Las fichas indican qué tecnologías usa cada proyecto.', [stack, portfolio]);
   if (github) return result('En GitHub puedes revisar los repositorios públicos de Yerko y, en Portafolio, encontrar el enlace de cada proyecto.', [{ label: 'GitHub de Yerko', href: owner.github }, portfolio]);

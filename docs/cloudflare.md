@@ -47,9 +47,11 @@ En **Workers & Pages → veltrix → Settings → Builds**, revisa la conexión 
 | Preview builds | Desactivadas inicialmente. Si se habilitan, usa un backend y secretos separados de producción. |
 | Build variables | `NODE_VERSION=24.22.0` y `SITE_URL` con el origen HTTPS asignado al Worker o el dominio final |
 | Instalación | Automática desde la raíz, con las dependencias de desarrollo. Elimina `SKIP_DEPENDENCY_INSTALL` si estaba configurada para el flujo anterior. |
-| API token del build | Token administrado por Workers Builds |
+| API token del build | Token de Workers Builds con acceso de edición a D1 si debe aprovisionar `BOOKING_DB` y `ENGAGEMENT_DB`. |
 
 El nombre del panel debe coincidir con `apps/web/wrangler.jsonc`. npm ejecuta cada script dentro del workspace web, donde OpenNext y Wrangler encuentran esa configuración. `cf:build` genera el artefacto y `cf:deploy` publica ese mismo artefacto después de validar el origen canónico. Los cambios enviados a `main` activan Workers Builds. Revisa **Deployments → View Build History**, selecciona el build del commit nuevo y usa **Retry build** si hace falta. [Configuración de Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Historial y reintentos](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/)
+
+Si el primer despliegue falla al crear las bases D1, revisa los permisos del token seleccionado en **Settings → Builds → API token**. El token automático documentado por Cloudflare no incluye edición de D1. Agrega **Account → D1 → Edit** en la cuenta del Worker y reintenta el build. [Aprovisionamiento automático de D1](https://developers.cloudflare.com/changelog/post/2025-10-24-automatic-resource-provisioning/)
 
 Si el dashboard exige encontrar Wrangler en el directorio raíz configurado antes de invocar los scripts, selecciona `apps/web` en ese mismo Worker, fija `SKIP_DEPENDENCY_INSTALL=1`, usa `npm ci --prefix ../.. --include=dev && npm run cf:build` para compilar y `npm run cf:deploy` para desplegar. El lockfile se sigue leyendo desde la raíz del repositorio. [Monorepos en Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/advanced-setups/)
 
@@ -86,6 +88,24 @@ Configura `DATABASE_URL` en el gestor de secretos del proveedor para la API y su
 `cf:deploy` exige que `SITE_URL` sea un origen HTTPS y que coincida con el sitemap declarado por los metadatos del build. Así se bloquea la publicación accidental de un artefacto compilado con localhost o con un dominio anterior. Define la URL canónica en Workers Builds y en las variables de ejecución. Verifica primero la disponibilidad de NestJS y PostgreSQL, luego configura el Worker con la URL HTTPS de la API y la firma compartida.
 
 ## Diagnóstico y seguridad
+
+### Contadores públicos de visitas y Me gusta
+
+La barra del portafolio consulta `/api/engagement`. El Worker usa `ENGAGEMENT_DB`, una base Cloudflare D1 independiente que Wrangler aprovisiona durante el despliegue. La primera consulta crea las tablas. No se necesitan variables de entorno ni secretos adicionales para los contadores.
+
+Confirma que `ENGAGEMENT_DB` aparezca en **Workers & Pages → veltrix → Bindings**. `GET /api/engagement` devuelve los totales sin registrar una visita. Abre el portafolio en un perfil de navegador limpio, recarga y comprueba que se registre una sola visita. Activa y quita el corazón para verificar el total compartido y la persistencia al recargar.
+
+La cookie del sitio identifica al navegador de forma anónima. Los recuentos representan navegadores, con un voto activo por navegador. La base D1 comienza a contar a partir de la publicación. Los datos anteriores de NestJS y PostgreSQL permanecen en su origen.
+
+### Agenda de reuniones en Conversemos
+
+La ruta /contacto/agendar guarda las reservas en D1. Wrangler aprovisiona BOOKING_DB y la aplicación crea la tabla al abrir la agenda. El horario inicial es lunes a viernes de 10:00 a 17:00 en Santiago de Chile, en bloques de 30 minutos, con 24 horas de aviso y hasta 21 días de anticipación. Ajusta apps/web/app/contacto/agendar/schedule.ts si tus horas son distintas. D1 impide reservas duplicadas por hora. Al confirmar, se genera un comprobante PDF con el logotipo de Veltrix y los datos de la reunión. El mismo archivo se puede descargar y se adjunta al correo cuando Resend está configurado.
+
+Para enviar los comprobantes por correo, configura RESEND_API_KEY como secreto y BOOKING_EMAIL_FROM como variable con un remitente verificado. Usa BOOKING_NOTIFY_EMAIL si se requiere que el titular reciba una copia. Sin correo configurado, la reserva sigue guardada y se puede descargar el comprobante. Verifica una reserva y la recepción del correo antes de abrir la agenda al público.
+
+### Turnstile en Conversemos
+
+En **Turnstile → Add widget**, elige el modo **Managed** y autoriza `veltrix.bpyerko.workers.dev`. En **Workers & Pages → veltrix → Settings → Runtime variables and secrets**, guarda la clave pública como variable `TURNSTILE_SITE_KEY` y la clave privada como secreto `TURNSTILE_SECRET_KEY`. Conserva `SITE_URL` con el origen público del Worker. El servidor verifica el token, el hostname y la acción `contact_draft` antes de habilitar el borrador. Los campos de la consulta permanecen en el navegador y el visitante envía el mensaje por LinkedIn. Las claves oficiales de prueba solo se activan con `TURNSTILE_TEST_MODE=1` en `next dev`, con `SITE_URL` local y sin claves reales. Para visitantes, el widget aparece al configurar el par de claves reales.
 
 ### Vista previa de LinkedIn
 

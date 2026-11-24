@@ -16,11 +16,9 @@ export const technologyGroups = [
   { number: '06', title: 'Seguridad', detail: 'Incorporo autenticación con JWT y control de acceso por roles con RBAC para definir quién puede acceder a cada función. Tomo como referencia las buenas prácticas de OWASP para reforzar la validación de entradas y la protección de la información.', names: ['JWT', 'RBAC', 'OWASP'] },
 ] as const;
 
-// Google Cloud Platform is included at the owner's explicit request.
 export const cloudPlatforms = [
-  { logo: 'amazonwebservices', name: 'Amazon Web Services', short: 'AWS', plannedUse: 'Para alojar APIs, almacenar archivos y explorar infraestructura escalable.' },
-  { logo: 'azure', name: 'Microsoft Azure', short: 'AZURE', plannedUse: 'Para desplegar aplicaciones empresariales e integrar identidad y acceso.' },
-  { logo: 'googlecloud', name: 'Google Cloud Platform', short: 'GCP', plannedUse: 'Para ejecutar aplicaciones en contenedores y explorar servicios de datos e IA.' },
+  { logo: 'cloudflare', name: 'Cloudflare', text: 'Despliegue de este portafolio con Cloudflare Workers.' },
+  { logo: 'netlify', name: 'Netlify', text: 'Plataforma para publicar sitios web y generar vistas previas de despliegue.' },
 ] as const;
 
 export const technologySummaries: Record<string, string> = {
@@ -68,7 +66,5 @@ export const technologyDetails: Record<string, { logo: string; text: string }> =
   JWT: { logo: 'jwt', text: 'Lo utilizo para gestionar autenticación mediante tokens y validar solicitudes a recursos protegidos. Considero la verificación de firmas, la expiración y el tratamiento de errores dentro del flujo de acceso.' },
   RBAC: { logo: 'access-control', text: 'Lo utilizo para organizar permisos por roles y limitar las acciones disponibles para cada tipo de usuario. La autorización se comprueba en el servidor para proteger operaciones y datos.' },
   OWASP: { logo: 'security', text: 'Tomo sus recomendaciones como referencia para revisar riesgos de seguridad web, validar entradas y proteger accesos. Integro estas prácticas durante el desarrollo y la revisión del software.' },
-  'Amazon Web Services': { logo: 'amazonwebservices', text: 'Forma parte de mi enfoque Cloud para estudiar cómo alojar aplicaciones, conectar servicios y gestionar infraestructura. Continúo fortaleciendo mis conocimientos en despliegue, permisos y operación segura.' },
-  'Microsoft Azure': { logo: 'azure', text: 'Lo incorporo a mi formación en plataformas Cloud para comprender la publicación de aplicaciones y su integración con servicios empresariales, prestando atención a configuración, identidad y seguridad.' },
-  'Google Cloud Platform': { logo: 'googlecloud', text: 'Lo integro a mi aprendizaje en Cloud para explorar alternativas de ejecución, servicios de datos e infraestructura. Mi foco está en comprender cómo adaptar el entorno a las necesidades de una aplicación.' },
+  ...Object.fromEntries(cloudPlatforms.map(({ name, logo, text }) => [name, { logo, text }])),
 };

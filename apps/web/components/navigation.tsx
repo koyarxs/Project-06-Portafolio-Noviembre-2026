@@ -2,39 +2,167 @@
 import Link from 'next/link';
 import { useLinkStatus } from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { NavIcon, type NavIconName } from './nav-icon';
+import { useLanguage } from './language-provider';
+import { navigationLocales, type NavigationLocale } from './navigation-locales';
 
-const links: readonly [string, string, NavIconName][] = [['/', 'Inicio', 'home'], ['/#stack', 'Mi stack', 'stack'], ['/#portafolio', 'Portafolio', 'stack'], ['/sobre-mi', 'Sobre mí', 'person'], ['/experiencia', 'Trayectoria', 'career']];
+const links: readonly [string, NavIconName][] = [['/', 'home'], ['/#stack', 'stack'], ['/#portafolio', 'stack'], ['/sobre-mi', 'person'], ['/experiencia', 'career']];
+const serviceAnchors = ['desarrollo-web', 'sistemas', 'integraciones'] as const;
+// Keep this breakpoint aligned with the mobile rules in navbar.css.
+const mobileQuery = '(max-width: 1100px)';
+const isMobileViewport = () => window.matchMedia(mobileQuery).matches;
+const getServerViewport = () => false;
+function subscribeToViewport(callback: () => void) {
+  const viewport = window.matchMedia(mobileQuery);
+  viewport.addEventListener('change', callback);
+  return () => viewport.removeEventListener('change', callback);
+}
+
 export function Navigation() {
   const path = usePathname();
+  const { locale, select } = useLanguage();
+  const copy = navigationLocales[locale];
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [section, setSection] = useState('');
+  const [pendingAnchor, setPendingAnchor] = useState<{ pathname: string; id: string } | null>(null);
+  const isMobile = useSyncExternalStore(subscribeToViewport, isMobileViewport, getServerViewport);
   const services = useRef<HTMLDivElement>(null);
   const servicesButton = useRef<HTMLButtonElement>(null);
-  const closeAll = () => { setOpen(false); setServicesOpen(false); };
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuPanel = useRef<HTMLDivElement>(null);
+  const languages = useRef<HTMLDetailsElement>(null);
+  const closeAll = useCallback(() => {
+    setOpen(false);
+    setServicesOpen(false);
+    setPendingAnchor(null);
+    if (languages.current) languages.current.open = false;
+  }, []);
+
+  function followLink(href: string) {
+    closeAll();
+    const [pathname, id] = href.split('#');
+    if (isMobile && id) setPendingAnchor({ pathname, id });
+  }
+
   useEffect(() => {
-    if (!servicesOpen) return;
+    if (!isMobile || open || !pendingAnchor || path !== pendingAnchor.pathname) return;
+
+    // The in-flow menu changes the anchor's position until its closing transition finishes.
+    let cancelled = false;
+    const frame = requestAnimationFrame(() => {
+      const animations = menuPanel.current?.getAnimations() ?? [];
+      void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        if (cancelled) return;
+        document.getElementById(pendingAnchor.id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+        setPendingAnchor(null);
+      });
+    });
+    return () => { cancelled = true; cancelAnimationFrame(frame); };
+  }, [isMobile, open, path, pendingAnchor]);
+  useEffect(() => {
+    if (path !== '/') return;
+    const stack = document.getElementById('stack');
+    const portfolio = document.getElementById('portafolio');
+    const update = () => {
+      const reached = (element: HTMLElement | null) => element && element.getBoundingClientRect().top <= 110;
+      setSection(reached(portfolio) ? '/#portafolio' : reached(stack) ? '/#stack' : '/');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [path]);
+  useEffect(() => {
+    if (!servicesOpen || isMobile) return;
     const outside = (event: PointerEvent) => { if (!services.current?.contains(event.target as Node)) setServicesOpen(false); };
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopImmediatePropagation(); setServicesOpen(false); servicesButton.current?.focus(); } };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape, true);
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape, true); };
-  }, [servicesOpen]);
-  useEffect(() => { if (!open) return; const close = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); document.getElementById('menu-toggle')?.focus(); } }; document.addEventListener('keydown', close); return () => document.removeEventListener('keydown', close); }, [open]);
+  }, [servicesOpen, isMobile]);
+  useEffect(() => {
+    if (!open) return;
+    const handleResize = () => { if (!isMobileViewport()) closeAll(); };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeAll();
+        menuButton.current?.focus();
+      }
+    };
+    const unsubscribe = subscribeToViewport(handleResize);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      unsubscribe();
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open, closeAll]);
   return <>
-    <button id="menu-toggle" className="menu-toggle" type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => { setOpen(!open); setServicesOpen(false); }}><span className="menu-toggle-label">{open ? 'Cerrar' : 'Menú'}</span><span className="hamburger-lines" aria-hidden="true"><span /><span /><span /></span></button>
-    <button className="nav-scrim" type="button" tabIndex={-1} aria-label="Cerrar navegación" hidden={!open} onClick={closeAll} />
-    <nav id="primary-navigation" className={`navigation ${open ? 'is-open' : ''}`} aria-label="Principal">
-      {links.map(([href, label, icon], index) => <div className="nav-entry" key={href}>
-        {index === 3 && <div className="nav-services" ref={services} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false); }}><button ref={servicesButton} type="button" className={`nav-service-toggle${path === '/servicios' ? ' is-current' : ''}`} aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen(!servicesOpen)}><NavIcon name="services" />Servicios<NavIcon name="chevron" /></button><div id="services-navigation" className="nav-service-panel" hidden={!servicesOpen}><span className="nav-service-heading">DE LA IDEA AL PRODUCTO</span><Link href="/servicios#desarrollo-web" onClick={closeAll}>Desarrollo web<small>Interfaces claras y adaptables</small></Link><Link href="/servicios#sistemas" onClick={closeAll}>Sistemas a medida<small>Procesos, datos y herramientas</small></Link><Link href="/servicios#integraciones" onClick={closeAll}>Integraciones y APIs<small>Conecta tus servicios</small></Link></div></div>}
-        <Link href={href} onClick={closeAll} aria-current={path === href || (href !== '/' && path.startsWith(`${href}/`)) ? 'page' : undefined}><NavIcon name={icon} />{label}<Pending /></Link>
-      </div>)}
-      <Link className="nav-contact" href="/contacto" onClick={closeAll} aria-current={path === '/contacto' ? 'page' : undefined}><NavIcon name="chat" />Conversemos<NavIcon name="arrow" /><Pending /></Link>
-    </nav>
+    <Link href="/" className="header-compact-brand" aria-label="YB Veltrix Solutions, inicio" onClick={closeAll}>
+      <span className="header-brand-logo" aria-hidden="true" />
+    </Link>
+    <button ref={menuButton} id="menu-toggle" className="menu-toggle" type="button" aria-label={open ? copy.close : copy.open}
+      aria-expanded={open} aria-controls="navigation-panel" onClick={() => { if (open) closeAll(); else setOpen(true); }}>
+      <span className="menu-toggle-label">{copy.menu}</span>
+      <span className="hamburger-lines" aria-hidden="true"><span /><span /><span /></span>
+    </button>
+    <div ref={menuPanel} id="navigation-panel" className="navigation-panel" data-open={open} inert={isMobile && !open}>
+      <div className="navigation-content">
+        <nav id="primary-navigation" className="navigation" aria-label={copy.nav}>
+          {links.map(([href, icon], index) => <div className="nav-entry" key={href}>
+            {index === 3 && <div className="nav-services" ref={services} onBlur={event => {
+              if (!isMobile && !event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false);
+            }}>
+              <button ref={servicesButton} type="button" className={`nav-service-toggle${path === '/servicios' ? ' is-current' : ''}`} aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen(previous => !previous)}><NavIcon name="services" />{copy.services}<NavIcon name="chevron" /></button>
+              <div id="services-navigation" className="nav-service-panel" data-open={servicesOpen}
+                hidden={!isMobile && !servicesOpen} inert={!servicesOpen}>
+                <div className="nav-service-content">
+                  <div className="nav-service-links">
+                    <span className="nav-service-heading">{copy.serviceHeading}</span>
+                    {copy.serviceItems.map(([title, description], item) => {
+                      const href = `/servicios#${serviceAnchors[item]}`;
+                      return <Link key={href} href={href} scroll={!isMobile} onNavigate={() => followLink(href)}>
+                        {title}<small>{description}</small>
+                      </Link>;
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>}
+            <Link href={href} scroll={!isMobile || !href.includes('#')} onNavigate={() => followLink(href)}
+              aria-current={(path === '/' ? (section || '/') === href : path === href || (href !== '/' && path.startsWith(`${href}/`))) ? (href.includes('#') ? 'location' : 'page') : undefined}>
+              <NavIcon name={icon} />{copy.links[index]}<Pending label={copy.loading} />
+            </Link>
+          </div>)}
+          <Link className="nav-contact" href="/contacto" onClick={closeAll} aria-current={path === '/contacto' ? 'page' : undefined}><NavIcon name="chat" />{copy.contact}<NavIcon name="arrow" /><Pending label={copy.loading} /></Link>
+        </nav>
+        <details ref={languages} className="nav-language" onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.open = false;
+        }} onKeyDown={event => {
+          if (!isMobile && event.key === 'Escape' && event.currentTarget.open) {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector('summary')?.focus();
+          }
+        }}>
+          <summary aria-label={`${copy.language} · ${navigationLocales[locale].name}`}>
+            <NavIcon name="globe" /><span className="nav-language-title">{copy.language}</span>
+            <span className="nav-language-code">{copy.label}</span><NavIcon name="chevron" />
+          </summary>
+          <div className="nav-language-options">
+            {(Object.keys(navigationLocales) as NavigationLocale[]).map(option => <button key={option} type="button" lang={option} aria-pressed={locale === option} onClick={() => {
+              select(option);
+              if (languages.current) {
+                languages.current.open = false;
+                languages.current.querySelector('summary')?.focus();
+              }
+            }}>{navigationLocales[option].name}</button>)}
+          </div>
+        </details>
+      </div>
+    </div>
   </>;
 }
-function Pending() {
+function Pending({ label }: { label: string }) {
   const { pending } = useLinkStatus();
-  return pending ? <span className="nav-pending" role="status"><span className="sr-only">Cargando…</span></span> : null;
+  return pending ? <span className="nav-pending" role="status"><span className="sr-only">{label}</span></span> : null;
 }

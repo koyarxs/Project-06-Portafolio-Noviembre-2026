@@ -70,7 +70,7 @@ test('keeps the authorized portfolio content visible when the API is offline', a
   expect(html).toContain('/images/yerko-hero-v2.png');
   expect(html).toContain('https://flymaster.cl');
   expect(html).toContain('github.com/koyarxs/Project-02-FlyMaster');
-  expect(html).toContain('Repositorio de FlyMaster en GitHub · privado, requiere acceso');
+  expect(html).toContain('aria-label="GitHub · FlyMaster · privado"');
   const contact = await (await request.get('/contacto')).text();
   expect(contact).toContain('https://github.com/koyarxs');
   expect(contact).toContain('linkedin.com/in/yerko-andr');
@@ -86,10 +86,13 @@ test('keeps visits and likes visible after removing public comments', async ({ r
   expect(html).not.toContain('href="/#comentarios"');
 });
 test('rejects cross-origin writes, unauthenticated moderation and forged sessions', async ({ request }) => {
-  for (const path of ['/api/community','/api/community/uploads','/api/visitors','/api/community-admin/session']) {
+  for (const path of ['/api/community','/api/community/uploads','/api/visitors','/api/engagement','/api/community-admin/session']) {
     const response = await request.post(path,{ headers:{ Origin:'https://untrusted.example' },data:{ action:'like',liked:true,password:'incorrect' } });
     expect(response.status()).toBe(403);
   }
+  expect((await request.patch('/api/engagement', {
+    headers: { Origin: 'https://untrusted.example' }, data: { liked: true },
+  })).status()).toBe(403);
   expect((await request.get('/api/community-admin')).status()).toBe(403);
   expect((await request.get('/api/community-admin',{ headers:{ Cookie:'yb-owner=forged' } })).status()).toBe(403);
   const admin = await (await request.get('/admin/community')).text();

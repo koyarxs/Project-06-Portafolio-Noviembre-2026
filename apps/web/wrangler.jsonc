@@ -10,6 +10,10 @@
   "vars": {
     "SITE_URL": "https://veltrix.bpyerko.workers.dev"
   },
+  "d1_databases": [
+    { "binding": "BOOKING_DB" },
+    { "binding": "ENGAGEMENT_DB" }
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets"

@@ -68,7 +68,8 @@
 }
 @media(prefers-reduced-motion:reduce) { .avatar-arm,.avatar-code-lines,.avatar-steam,.avatar-terminal i { animation:none; } }
 /* The avatar writes a coordinated, syntax-colored introduction after the intro. */
-.hero-composition { width:min(1156px,calc(100% - 112px)); grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); grid-template-areas:'intro ecosystem' 'actions actions'; align-items:start; padding-top:36px; }
+:root { --portfolio-content-width: min(1156px, calc(100% - 112px)); --portfolio-intro-top: 36px; }
+.hero-composition { width:var(--portfolio-content-width); grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); grid-template-areas:'intro ecosystem' 'actions actions'; align-items:start; padding-top:var(--portfolio-intro-top); }
 .hero-composition .orbit-intro { align-self:start; }
 .hero-composition .orbit-intro h1,.hero-composition .hero-tagline,.hero-composition .hero-degree,.hero-composition .orbit-bottom { font-family:'Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace; }
 .hero-composition .orbit-intro h1 { font-size:clamp(25px,2.55vw,35px); letter-spacing:-.055em; line-height:1.35; text-wrap:initial; }
@@ -114,11 +115,13 @@
 @keyframes avatar-key-light { to { stroke:#8fd3ed; opacity:1; } }
 @keyframes avatar-screen-build { 0% { stroke-dashoffset:90; opacity:.5; } 65%,100% { stroke-dashoffset:0; opacity:1; } }
 @media(min-width:761px) and (max-width:1050px) {
-  .hero-composition { width:calc(100% - 64px); column-gap:24px; }
+  :root { --portfolio-content-width: calc(100% - 64px); }
+  .hero-composition { column-gap:24px; }
   .hero-composition .orbit-intro h1 { font-size:25px; }.hero-composition .hero-tagline { font-size:11px; }
 }
 @media(max-width:760px) {
-  .hero-composition { width:calc(100% - 40px); grid-template-columns:minmax(0,1fr); grid-template-areas:'intro' 'ecosystem' 'actions'; padding-top:30px; }
+  :root { --portfolio-content-width: calc(100% - 40px); --portfolio-intro-top: 30px; }
+  .hero-composition { width:var(--portfolio-content-width); grid-template-columns:minmax(0,1fr); grid-template-areas:'intro' 'ecosystem' 'actions'; padding-top:var(--portfolio-intro-top); }
   .hero-composition .orbit-intro h1 { font-size:clamp(24px,6.4vw,34px); }
   .hero-composition .hero-degree { font-size:9px; }.hero-composition .hero-degree>span { font-size:8px; }
   .hero-composition .hero-ecosystem { width:min(100%,520px); margin:42px auto 0; }

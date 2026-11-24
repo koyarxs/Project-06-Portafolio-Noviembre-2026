@@ -1,5 +1,5 @@
+import { AnimatedText, Text } from './language-provider';
 import Image from 'next/image';
-import type { CSSProperties } from 'react';
 import { StackReveal } from './stack-reveal';
 import { CollectionFilter } from './collection-filter';
 import { cloudPlatforms as clouds, technologyGroups as groups, technologyDetails } from '../lib/professional-profile';
@@ -27,13 +27,12 @@ const secondaryGroups = [
   { title: 'DevOps', icon: 'DevOps', names: ['Docker', 'Docker Compose', 'GitHub Actions', 'CI/CD'] },
   { title: 'Seguridad', icon: 'Seguridad', names: ['JWT', 'RBAC', 'OWASP', 'CSRF'] },
   { title: 'Herramientas', icon: 'Herramientas', names: ['Visual Studio Code', 'Git', 'GitHub'] },
-  { title: 'Cloud', icon: 'Cloud', names: [...clouds.map(cloud => cloud.name), 'Cloudflare Turnstile'] },
+  { title: 'Nube', icon: 'Cloud', names: clouds.map(cloud => cloud.name) },
 ];
 
 const extraLogos: Record<string, string> = {
   'Docker Compose': 'docker',
   CSRF: 'security',
-  'Cloudflare Turnstile': 'cloudflare',
   Selenium: 'selenium',
   'Pruebas E2E': 'pipeline',
 };
@@ -52,10 +51,7 @@ function TechnologyEntry({ name }: { name: string }) {
   return <li className={styles.technology}>
     <Image className={styles.technologyLogo} src={`/images/stack/${logo}.svg`}
       width={24} height={24} alt="" unoptimized />
-    <div>
-      <strong>{name}</strong>
-      {name === 'Cloudflare Turnstile' && <p>Alternativa a reCAPTCHA</p>}
-    </div>
+    <strong>{name}</strong>
   </li>;
 }
 
@@ -65,7 +61,7 @@ function StackGroup({ title, names, icon = title, primary = false }: {
   return <article className={styles.group} data-stack-layer={primary ? '' : undefined} data-category={icon}>
     <header className={styles.groupHeading}>
       <CategoryIcon name={icon} />
-      <div><h3>{title}</h3>{primary && <p>{layerDescriptions[title]}</p>}</div>
+      <div><h3><Text>{title}</Text></h3>{primary && <p><Text>{layerDescriptions[title]}</Text></p>}</div>
     </header>
     <ul>{names.map(name => <TechnologyEntry key={name} name={name} />)}</ul>
   </article>;
@@ -83,17 +79,13 @@ export function TechnologyStack() {
               <path d="m4 16 12 6.5L28 16 16 9.5Z" fill="#c7acff" stroke="#6637b3" />
               <path d="m16 4 12 6.5L16 17 4 10.5 16 4Z" fill="#73dfff" stroke="#08669d" />
             </svg>
-            Mi stack
+            <Text>Mi stack</Text>
           </h2>
           <span className={styles.headingBrand}>
             <span className="header-brand-logo" role="img" aria-label="YB Veltrix Solutions" />
           </span>
           <p>
-            {Array.from(stackIntro.matchAll(/\S+| /g), ({ 0: word, index: offset }) => {
-              if (word === ' ') return ' ';
-              return <span className={styles.introWord} key={offset}
-                style={{ '--word-offset': offset } as CSSProperties}>{word}</span>;
-            })}
+            <AnimatedText source={stackIntro} className={styles.introWord} indexProperty="--word-offset" />
           </p>
         </header>
       </StackReveal>

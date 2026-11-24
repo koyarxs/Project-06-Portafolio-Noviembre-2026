@@ -1,3 +1,4 @@
+import { Text } from './language-provider';
 import Image from 'next/image';
 import Link from 'next/link';
 import { owner } from '../lib/owner';
@@ -25,7 +26,7 @@ const outlines = {
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7m-18 12 6-6m12 6-6-6',
 };
 
-function FooterIcon({ name }: { name: 'github' | keyof typeof marks | keyof typeof outlines }) {
+export function FooterIcon({ name }: { name: 'github' | keyof typeof marks | keyof typeof outlines }) {
   if (name === 'github') return <Image className={styles.githubMark} src="/images/stack/github.svg" alt="" width={24} height={24} unoptimized />;
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     {name in marks ? <path fill="currentColor" d={marks[name as keyof typeof marks]} /> :
@@ -64,9 +65,9 @@ function FooterNav({ title, icon, links }: {
   title: string; icon: 'layers' | 'code'; links: readonly (readonly [string, string])[];
 }) {
   return <nav className={styles.column} aria-label={title}>
-    <h2><FooterIcon name={icon} />{title}</h2>
+    <h2><FooterIcon name={icon} /><Text>{title}</Text></h2>
     <ul>{links.map(([label, href]) => <li key={label}>
-      <Link href={href}>{label}<FooterIcon name="chevron" /></Link>
+      <Link href={href}><Text>{label}</Text><FooterIcon name="chevron" /></Link>
     </li>)}</ul>
   </nav>;
 }
@@ -81,7 +82,7 @@ export function PremiumFooter() {
             <Image src="/images/veltrix-footer-logo.webp" alt="YB Veltrix Solutions" width={640} height={195}
               sizes="(max-width: 620px) 216px, 280px" />
           </Link>
-          <p>Diseño y desarrollo aplicaciones web, plataformas SaaS y sistemas a medida para simplificar el trabajo diario.</p>
+          <p><Text>Diseño y desarrollo aplicaciones web, plataformas SaaS y sistemas a medida para simplificar el trabajo diario.</Text></p>
           <div className={styles.socialButtons}>
             <a href={owner.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FooterIcon name="github" /></a>
             <a href={owner.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FooterIcon name="linkedin" /></a>
@@ -91,18 +92,18 @@ export function PremiumFooter() {
         <FooterNav title="Explorar" icon="layers" links={explore} />
         <FooterNav title="Qué construyo" icon="code" links={services} />
         <section className={`${styles.column} ${styles.connect}`} aria-labelledby="footer-connect">
-          <h2 id="footer-connect"><FooterIcon name="send" />Conectemos</h2>
+          <h2 id="footer-connect"><FooterIcon name="send" /><Text>Conectemos</Text></h2>
           <ul>
             <li><a href={owner.github} target="_blank" rel="noopener noreferrer"><FooterIcon name="github" />GitHub <Arrow diagonal /></a></li>
             <li><a href={owner.linkedin} target="_blank" rel="noopener noreferrer"><FooterIcon name="linkedin" />LinkedIn <Arrow diagonal /></a></li>
-            <li><span><FooterIcon name="pin" />Valparaíso, Chile</span></li>
+            <li><span><FooterIcon name="pin" /><Text>Valparaíso, Chile</Text></span></li>
             <li><a href={`mailto:${email}`}><FooterIcon name="mail" />{email}</a></li>
           </ul>
         </section>
       </div>
       <div className={styles.bottom}>
-        <p className={styles.credit}><span>© {new Date().getFullYear()} Yerko Barrera.</span><span>Desarrollado por YB Veltrix Solutions.</span></p>
-        <p className={styles.signature}><span aria-hidden="true"><i /><i /><i /></span>Desarrollo <b>·</b> Tecnología <b>·</b> Innovación</p>
+        <p className={styles.credit}><span>© {new Date().getFullYear()} Yerko Barrera.</span><span><Text>Desarrollado por YB Veltrix Solutions.</Text></span></p>
+        <p className={styles.signature}><span aria-hidden="true"><i /><i /><i /></span><Text>Desarrollo</Text> <b>·</b> <Text>Tecnología</Text> <b>·</b> <Text>Innovación</Text></p>
       </div>
     </div>
   </footer>;

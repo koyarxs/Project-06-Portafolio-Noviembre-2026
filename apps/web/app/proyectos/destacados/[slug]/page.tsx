@@ -1,6 +1,5 @@
-import { notFound } from 'next/navigation';
-import { FeaturedProjectPage, featuredProjects } from '../../../../components/public-work';
-import { pageMetadata } from '../../../../lib/seo';
+import { notFound, redirect } from 'next/navigation';
+import { featuredProjects } from '../../../../components/public-work';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,11 +14,7 @@ async function getFeaturedProject(params: Props['params']) {
   return project;
 }
 
-export async function generateMetadata({ params }: Props) {
-  const project = await getFeaturedProject(params);
-  return pageMetadata(project.name, project.description, `/proyectos/destacados/${project.slug}`);
-}
-
 export default async function Page({ params }: Props) {
-  return <FeaturedProjectPage project={await getFeaturedProject(params)} />;
+  const project = await getFeaturedProject(params);
+  redirect(project.private && project.site ? project.site : project.href);
 }
