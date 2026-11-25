@@ -12,7 +12,8 @@
   },
   "d1_databases": [
     { "binding": "BOOKING_DB" },
-    { "binding": "ENGAGEMENT_DB" }
+    { "binding": "ENGAGEMENT_DB" },
+    { "binding": "LIFE_CODE_DB" }
   ],
   "assets": {
     "binding": "ASSETS",

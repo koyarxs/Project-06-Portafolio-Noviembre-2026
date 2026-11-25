@@ -151,5 +151,16 @@
 .hero-action-contact { display:inline-flex; align-items:center; gap:10px; margin-top:17px; color:#557792; font:500 11px/1.6 'Manrope Variable',sans-serif; }
 .hero-action-contact>span { transition:transform .2s; }.hero-action-contact:hover>span { transform:translateX(4px); }
 .hero-actions a:focus-visible { outline:2px solid #2b7bd0; outline-offset:4px; }
-@media(max-width:760px) { .hero-composition { grid-template-areas:'intro' 'ecosystem'; }.hero-action-buttons { gap:9px; }.hero-action-primary,.hero-action-secondary { padding:12px 14px; font-size:10px; } }
+@media(max-width:760px) {
+  .hero-composition { grid-template-areas:'intro' 'ecosystem'; }
+  .hero-composition .developer-avatar { width:min(100%,270px); }
+  .hero-action-buttons { gap:8px; }
+  .hero-action-primary,.hero-action-secondary { padding:9px 12px; font-size:.77rem; }
+  .hero-action-contact { min-height:44px; margin-top:5px; font-size:.77rem; }
+  .hero-composition .hero-ecosystem { margin-top:24px; }
+}
+@media(max-width:360px) {
+  :root { --portfolio-content-width: calc(100% - 32px); }
+  .hero-action-buttons > a { flex:1 1 auto; }
+}
 @media(prefers-reduced-motion:reduce) { .hero-actions a,.hero-action-contact>span { transition:none; }.hero-actions a:hover { transform:none; } }

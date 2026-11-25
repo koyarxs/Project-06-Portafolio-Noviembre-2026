@@ -9,12 +9,10 @@ import { localModelAvailable, recognizeQuestion } from '../lib/assistant-local-m
 import styles from './assistant-chat.module.css';
 
 const suggested = [
-  { label: 'Historia de Yerko', question: '¿Cuál es la historia profesional de Yerko?', icon: 'M4 5h16v14H4zM8 9h8m-8 4h6' },
-  { label: 'Estudios y título', question: '¿Qué estudió Yerko y dónde?', icon: 'M2 9l10-5 10 5-10 5zm4 2v5c4 4 8 4 12 0v-5' },
-  { label: 'Proyectos completados', question: '¿Qué proyectos están completados?', icon: 'M4 12l5 5L20 6' },
-  { label: 'Proyectos con Docker', question: '¿Dónde usaste Docker?', icon: 'M12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5m-9 5v8' },
-  { label: 'Demos en video', question: '¿Qué demos tienen video?', icon: 'M4 5h16v14H4zM10 9l5 3-5 3z' },
-  { label: 'Descargar CV', question: '¿Cómo descargo el CV?', icon: 'M12 3v12m-4-4 4 4 4-4M5 17v4h14v-4' },
+  { label: 'Proyectos de clientes', question: '¿Cuáles son los proyectos de clientes?', icon: 'M3 8h18v12H3zM8 8V4h8v4M3 12h18' },
+  { label: 'Servicios', question: '¿Qué servicios ofrece Veltrix?', icon: 'M4 5h16v14H4zM8 9h8m-8 4h6' },
+  { label: 'Agendar reunión', question: '¿Cómo puedo agendar una reunión?', icon: 'M4 6h16v14H4zM8 3v6m8-6v6M4 11h16' },
+  { label: 'Trayectoria', question: '¿Cuál es la historia profesional de Yerko?', icon: 'M2 9l10-5 10 5-10 5zm4 2v5c4 4 8 4 12 0v-5' },
 ];
 const greeting = 'Conoce la historia de Yerko, sus proyectos y los servicios de Veltrix. Puedes escribir una pregunta o elegir un tema.';
 const avatar = '/images/veltrix-chat-avatar.webp';
@@ -120,7 +118,10 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
     topicsByGroup.set(group, questions);
   }
   topicsByGroup.set('Proyectos y portafolio', [
-    ...suggested.slice(2).map(item => item.question),
+    suggested[0].question,
+    '¿Cuáles son los proyectos personales?',
+    '¿Qué proyectos están completados?',
+    '¿Qué proyectos son nuevos?',
     ...knowledge.projects.map(project => `¿Qué hace ${project.name}?`),
   ]);
   topicsByGroup.set('Preguntas frecuentes', knowledge.faqs.map(faq => faq.question));
@@ -170,7 +171,7 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
     setEmojiOpen(false);
     setFileError('');
     if (directory.current) directory.current.open = false;
-    input.current?.focus({ preventScroll: true });
+    if (window.matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true });
     const pause = new Promise(resolve => window.setTimeout(resolve, 650));
     let next = replyTo(text, knowledge, previousProject.current);
     setDraft('');
@@ -200,7 +201,7 @@ export function AssistantChat({ liveChatUrl, ...knowledge }: AssistantKnowledge 
         dialog.current?.show();
         if (!welcomed.current && !muted) playWelcomeChime();
         welcomed.current = true;
-        input.current?.focus({ preventScroll: true });
+        if (window.matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true });
         void localModelAvailable().then(setLocalAI);
       }}>
       <Image src={avatar} alt="" width={56} height={56} unoptimized />

@@ -323,9 +323,18 @@
     "Basic competency, according to my LinkedIn profile.",
     "Competência básica, segundo o meu perfil do LinkedIn."
   ],
-  "Idiomas": ["Languages", "Idiomas"],
-  "Experiencia y formación": ["Experience and education", "Experiência e formação"],
-  "Soy Yerko Barrera Pantoja": ["I'm Yerko Barrera Pantoja", "Sou Yerko Barrera Pantoja"],
+  "Idiomas": [
+    "Languages",
+    "Idiomas"
+  ],
+  "Experiencia y formación": [
+    "Experience and education",
+    "Experiência e formação"
+  ],
+  "Soy Yerko Barrera Pantoja": [
+    "I'm Yerko Barrera Pantoja",
+    "Sou Yerko Barrera Pantoja"
+  ],
   "Entre 2017 y 2020 estudié Programación Computacional en AIEP. En agosto de 2021 comencé a trabajar en soporte TI en la Universidad Andrés Bello. Pasé al Hospital Gustavo Fricke en diciembre de 2022, donde presté soporte hasta febrero de 2025.": [
     "From 2017 to 2020, I studied computer programming at AIEP. In August 2021, I started working in IT support at Universidad Andrés Bello. I moved to Hospital Gustavo Fricke in December 2022, where I provided support through February 2025.",
     "Entre 2017 e 2020, estudei programação no AIEP. Em agosto de 2021, comecei a trabalhar com suporte de TI na Universidad Andrés Bello. Em dezembro de 2022, passei para o Hospital Gustavo Fricke, onde trabalhei com suporte até fevereiro de 2025."
@@ -346,19 +355,34 @@
     "Tell me what you need so I can put together a quote based on your project scope.",
     "Conte o que você precisa para que eu possa preparar um orçamento de acordo com o escopo do seu projeto."
   ],
-  "Solicitar presupuesto": ["Request a quote", "Solicitar orçamento"],
-  "Mis fortalezas": ["My strengths", "Meus pontos fortes"],
-  "Cuido los detalles": ["I pay attention to detail", "Cuido dos detalhes"],
+  "Solicitar presupuesto": [
+    "Request a quote",
+    "Solicitar orçamento"
+  ],
+  "Mis fortalezas": [
+    "My strengths",
+    "Meus pontos fortes"
+  ],
+  "Cuido los detalles": [
+    "I pay attention to detail",
+    "Cuido dos detalhes"
+  ],
   "Soy meticuloso al revisar formularios, mensajes y pantallas. Me fijo en situaciones que suelen pasar desapercibidas, como campos vacíos o interrupciones de conexión.": [
     "I carefully review forms, messages and screens. I look for situations that are easy to overlook, such as empty fields or dropped connections.",
     "Sou meticuloso ao revisar formulários, mensagens e telas. Presto atenção a situações que costumam passar despercebidas, como campos vazios ou quedas de conexão."
   ],
-  "Mantengo una comunicación clara": ["I communicate clearly", "Mantenho uma comunicação clara"],
+  "Mantengo una comunicación clara": [
+    "I communicate clearly",
+    "Mantenho uma comunicação clara"
+  ],
   "Te cuento qué avancé, qué decisiones necesitan tu opinión y si aparece algún imprevisto que pueda afectar la entrega.": [
     "I keep you informed about progress, decisions that need your input and any unexpected issues that could affect delivery.",
     "Mantenho você a par do progresso, das decisões que precisam da sua opinião e de imprevistos que possam afetar a entrega."
   ],
-  "Me adapto a los cambios": ["I adapt to change", "Eu me adapto a mudanças"],
+  "Me adapto a los cambios": [
+    "I adapt to change",
+    "Eu me adapto a mudanças"
+  ],
   "Si aparecen nuevas necesidades, reviso contigo el alcance y ajusto las prioridades antes de seguir.": [
     "When new needs arise, I review the scope with you and adjust priorities before moving forward.",
     "Quando surgem novas necessidades, reviso o escopo com você e ajusto as prioridades antes de continuar."
@@ -375,17 +399,26 @@
     "I know this stage will be demanding. I want to keep learning, listen to the people who use what I build and improve with every release.",
     "Sei que esta etapa vai exigir dedicação. Quero continuar aprendendo, ouvir quem usa o que construo e melhorar a cada entrega."
   ],
-  "Entiendo cómo trabaja tu equipo": ["I understand how your team works", "Entendo como sua equipe trabalha"],
+  "Entiendo cómo trabaja tu equipo": [
+    "I understand how your team works",
+    "Entendo como sua equipe trabalha"
+  ],
   "Escucho a las personas que usarán el sistema y reviso cómo trabajan hoy. Así podemos priorizar qué resolver primero y acordar qué debería hacer la primera versión.": [
     "I listen to the people who will use the system and review how they work today. That helps us decide what to solve first and agree on what the first version should do.",
     "Escuto as pessoas que usarão o sistema e analiso como trabalham hoje. Assim podemos priorizar o que resolver primeiro e combinar o que a primeira versão deve fazer."
   ],
-  "Conecto interfaz, API y datos": ["I connect the interface, API and data", "Conecto interface, API e dados"],
+  "Conecto interfaz, API y datos": [
+    "I connect the interface, API and data",
+    "Conecto interface, API e dados"
+  ],
   "Puedo construir una aplicación desde la pantalla que usa tu equipo hasta la base de datos, con herramientas como React, Next.js, NestJS y PostgreSQL.": [
     "I can build an application from the screens your team uses to the database, with tools like React, Next.js, NestJS and PostgreSQL.",
     "Posso construir uma aplicação desde as telas que sua equipe usa até o banco de dados, com ferramentas como React, Next.js, NestJS e PostgreSQL."
   ],
-  "Pruebo y documento lo que entrego": ["I test and document what I deliver", "Testo e documento o que entrego"],
+  "Pruebo y documento lo que entrego": [
+    "I test and document what I deliver",
+    "Testo e documento o que entrego"
+  ],
   "Compruebo los recorridos más importantes, reviso los permisos de acceso y documento cómo usar y mantener la aplicación.": [
     "I test the most important workflows, review access permissions and document how to use and maintain the application.",
     "Testo os fluxos mais importantes, reviso as permissões de acesso e documento como usar e manter a aplicação."
@@ -442,23 +475,50 @@
     "I design web applications and SaaS platforms, from the first prototype through production.",
     "Desenvolvo aplicações web e plataformas SaaS, do primeiro protótipo até a implantação em produção."
   ],
-  "Inglés hablado": ["Spoken English", "Inglês falado"],
-  "Inglés escrito": ["Written English", "Inglês escrito"],
-  "Inglés americano hablado": ["Spoken American English", "Inglês americano falado"],
-  "Inglés americano escrito": ["Written American English", "Inglês americano escrito"],
-  "Intermedio": ["Intermediate", "Intermediário"],
-  "Nivel 20": ["Level 20", "Nível 20"],
-  "Nube": ["Cloud", "Nuvem"],
+  "Inglés hablado": [
+    "Spoken English",
+    "Inglês falado"
+  ],
+  "Inglés escrito": [
+    "Written English",
+    "Inglês escrito"
+  ],
+  "Inglés americano hablado": [
+    "Spoken American English",
+    "Inglês americano falado"
+  ],
+  "Inglés americano escrito": [
+    "Written American English",
+    "Inglês americano escrito"
+  ],
+  "Intermedio": [
+    "Intermediate",
+    "Intermediário"
+  ],
+  "Nivel 20": [
+    "Level 20",
+    "Nível 20"
+  ],
+  "Nube": [
+    "Cloud",
+    "Nuvem"
+  ],
   "Explora mis proyectos en GitHub y visita los que ya están publicados.": [
     "Explore my projects on GitHub and visit the ones that are live.",
     "Explore meus projetos no GitHub e visite os que já estão publicados."
   ],
-  "GitHub · privado": ["GitHub · private", "GitHub · privado"],
+  "GitHub · privado": [
+    "GitHub · private",
+    "GitHub · privado"
+  ],
   "Sitio personal con proyectos, trayectoria y contacto profesional.": [
     "Personal site with projects, career history and professional contact details.",
     "Site pessoal com projetos, trajetória e contato profissional."
   ],
-  "En aprendizaje": ["Currently learning", "Em aprendizado"],
+  "En aprendizaje": [
+    "Currently learning",
+    "Em aprendizado"
+  ],
   "Compilando la próxima experiencia…": [
     "Compiling the next experience...",
     "Compilando a próxima experiência..."
@@ -3242,5 +3302,125 @@
   "Avisos, confirmaciones y comprobantes automáticos.": [
     "Automated alerts, confirmations, and receipts.",
     "Avisos, confirmações e comprovantes automáticos."
+  ],
+  "Volver a Servicios en el inicio": [
+    "Back to Services on the homepage",
+    "Voltar aos serviços na página inicial"
+  ],
+  "Servicios de desarrollo": [
+    "Development services",
+    "Serviços de desenvolvimento"
+  ],
+  "Consulte qué puede incluir cada servicio y qué se define al preparar la propuesta.": [
+    "See what each service can include and what is agreed when preparing a proposal.",
+    "Confira o que cada serviço pode incluir e o que é definido ao preparar a proposta."
+  ],
+  "Qué se define al comenzar": [
+    "What we agree at the start",
+    "O que é definido no início"
+  ],
+  "Consultar por este servicio": [
+    "Ask about this service",
+    "Consultar sobre este serviço"
+  ],
+  "Reviso qué páginas necesita el sitio, qué material está disponible y qué acciones deben poder realizar los visitantes. También acordamos qué pruebas se harán antes de publicar.": [
+    "I review which pages the site needs, what materials are available, and which actions visitors should be able to take. We also agree on what will be tested before launch.",
+    "Analiso quais páginas o site precisa, quais materiais estão disponíveis e quais ações os visitantes devem poder realizar. Também definimos quais testes serão feitos antes da publicação."
+  ],
+  "Identifico quién registra la información, quién revisa cada solicitud y qué decisiones toma cada persona. Con eso se define qué flujos y permisos requiere la primera versión.": [
+    "I identify who records the information, who reviews each request, and what decisions each person makes. That determines the workflows and permissions the first version needs.",
+    "Identifico quem registra as informações, quem revisa cada solicitação e quais decisões cada pessoa toma. A partir disso, definimos os fluxos e as permissões da primeira versão."
+  ],
+  "Reviso qué acceso ofrece cada herramienta y cuál será el origen de los datos. Acordamos qué envíos se validarán, cómo se registrarán los errores y qué información debe quedar documentada.": [
+    "I review what access each tool offers and where the data will come from. We agree on which submissions to validate, how to log errors, and what to document.",
+    "Analiso o acesso oferecido por cada ferramenta e a origem dos dados. Definimos quais envios serão validados, como registrar os erros e o que precisa ser documentado."
+  ],
+  "Filtrar proyectos por tipo": [
+    "Filter projects by type",
+    "Filtrar projetos por tipo"
+  ],
+  "Tipo de proyecto": [
+    "Project type",
+    "Tipo de projeto"
+  ],
+  "Todos los tipos": [
+    "All types",
+    "Todos os tipos"
+  ],
+  "Personal": [
+    "Personal",
+    "Pessoal"
+  ],
+  "Cliente": [
+    "Client",
+    "Cliente"
+  ],
+  "Académico": [
+    "Academic",
+    "Acadêmico"
+  ],
+  "Colaborativo": [
+    "Collaborative",
+    "Colaborativo"
+  ],
+  "Pendiente": [
+    "Pending",
+    "Pendente"
+  ],
+  "Nuevos": [
+    "New",
+    "Novos"
+  ],
+  "Estado por confirmar": [
+    "Status to be confirmed",
+    "Status a confirmar"
+  ],
+  "Publicado · mejoras en curso": [
+    "Live · improvements underway",
+    "Publicado · melhorias em andamento"
+  ],
+  "Life & Code en mantenimiento": [
+    "Life & Code under maintenance",
+    "Life & Code em manutenção"
+  ],
+  "Estoy preparando el diario personal. Mientras tanto, puede conocer mis proyectos y servicios en el portafolio.": [
+    "I’m preparing my personal journal. In the meantime, you can explore my projects and services in the portfolio.",
+    "Estou preparando meu diário pessoal. Enquanto isso, você pode conhecer meus projetos e serviços no portfólio."
+  ],
+  "Proyectos de clientes": [
+    "Client projects",
+    "Projetos de clientes"
+  ],
+  "¿Cuáles son los proyectos de clientes?": [
+    "Which projects are client work?",
+    "Quais são os projetos de clientes?"
+  ],
+  "¿Cuáles son los proyectos personales?": [
+    "Which projects are personal?",
+    "Quais são os projetos pessoais?"
+  ],
+  "¿Qué proyectos son nuevos?": [
+    "Which projects are new?",
+    "Quais projetos são novos?"
+  ],
+  "¿Cómo puedo agendar una reunión?": [
+    "How can I schedule a meeting?",
+    "Como posso agendar uma reunião?"
+  ],
+  "En Agendar reunión puedes revisar las fechas y horas disponibles, elegir tu zona horaria y confirmar una reserva.": [
+    "On the scheduling page you can check available times, choose a time zone, and confirm a booking.",
+    "Na página de agendamento você pode conferir os horários, escolher um fuso e confirmar uma reserva."
+  ],
+  "Life & Code está en mantenimiento.": [
+    "Life & Code is under maintenance.",
+    "Life & Code está em manutenção."
+  ],
+  "¿Cómo puedo ver Life & Code?": [
+    "How can I visit Life & Code?",
+    "Como posso acessar Life & Code?"
+  ],
+  "En el portafolio puedes filtrar los proyectos por tipo, área y estado. Cada tarjeta incluye una descripción y enlaces al repositorio y al sitio publicado cuando corresponde.": [
+    "Filter projects by type, area, and status. Each card includes a summary and links to the repository and published site where available.",
+    "Filtre os projetos por tipo, área e status. Cada cartão inclui uma descrição e links para o repositório e o site publicado, quando disponíveis."
   ]
 }

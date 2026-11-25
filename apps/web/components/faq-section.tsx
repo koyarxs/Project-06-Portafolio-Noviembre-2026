@@ -35,7 +35,7 @@ export const questions = [
   },
   {
     question: '¿Dónde puedo ver ejemplos de tu trabajo?',
-    answer: 'En el portafolio puedes revisar las fichas de Pawly, Zenvik, FlyMaster y otros proyectos. Cada ficha reúne la descripción, el stack y las capturas o videos que están disponibles.',
+    answer: 'En el portafolio puedes filtrar los proyectos por tipo, área y estado. Cada tarjeta incluye una descripción y enlaces al repositorio y al sitio publicado cuando corresponde.',
     href: '/#portafolio',
   },
 ] as const;

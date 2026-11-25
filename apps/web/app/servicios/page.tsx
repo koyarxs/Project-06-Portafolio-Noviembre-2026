@@ -1,10 +1,44 @@
 import { Text } from '../../components/language-provider';
 import Link from 'next/link';
+import Image from 'next/image';
+import { Arrow } from '../../components/icons';
 import { pageMetadata } from '../../lib/seo';
-import { services } from '../../lib/portfolio-services';
+import { serviceDetails, services } from '../../lib/portfolio-services';
+import styles from './services.module.css';
 
-export const metadata = pageMetadata('Servicios', 'Desarrollo web, sistemas a medida e integraciones. Conversemos sobre tu próximo proyecto.', '/servicios');
+export const metadata = pageMetadata('Servicios', 'Desarrollo web, sistemas a medida e integraciones. Alcance y entregables de cada servicio de YB Veltrix Solutions.', '/servicios');
 
 export default function Services() {
-  return <div className="site-width services-page"><p className="blue-eyebrow">VELTRIX SOLUTIONS</p><h1><Text>Ideas claras.</Text><br /><span><Text>Soluciones que conectan.</Text></span></h1><p className="services-lead"><Text>Cada proyecto comienza entendiendo lo que necesitas. Estas son las áreas en las que podemos trabajar juntos.</Text></p><div className="services-grid">{services.map(([id, number, title, description]) => <section id={id} key={id}><span>{number}</span><h2><Text>{title}</Text></h2><p><Text>{description}</Text></p><Link href="/contacto"><Text>Conversemos sobre tu idea ↗</Text></Link></section>)}</div><Link className="blue-button" href="/#portafolio"><Text>Explorar proyectos ↗</Text></Link></div>;
+  return <div className={styles.page}>
+    <header className={styles.header}>
+      <Link href="/#servicios" className={styles.back}><Arrow /><Text>Volver a Servicios en el inicio</Text></Link>
+      <h1 id="services-title"><Text>Servicios de desarrollo</Text></h1>
+      <p><Text>Consulte qué puede incluir cada servicio y qué se define al preparar la propuesta.</Text></p>
+      <nav className={styles.index} aria-labelledby="services-title">
+        {services.map(([id, , title]) => <Link key={id} href={`#${id}`}><Text>{title}</Text> <span aria-hidden="true">↓</span></Link>)}
+      </nav>
+    </header>
+
+    {services.map(([id, , title]) => {
+      const service = serviceDetails[id];
+      return <section className={styles.service} id={id} key={id} aria-labelledby={`service-title-${id}`}>
+        <div className={styles.visual}>
+          <Image src={`/images/services/${id}-ilustracion.webp`} alt="" fill
+            sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1268px) 34vw, 380px" />
+        </div>
+        <div>
+          <h2 id={`service-title-${id}`}><Text>{title}</Text></h2>
+          <p><Text>{service.description}</Text></p>
+          <h3><Text>Puede incluir</Text></h3>
+          <ul>
+            {service.deliverables.map(item => <li key={item}><Text>{item}</Text></li>)}
+          </ul>
+          <h3><Text>Qué se define al comenzar</Text></h3>
+          <p><Text>{service.planning}</Text></p>
+          <Link href="/contacto" className={styles.contact}><Text>Consultar por este servicio</Text> <Arrow diagonal /></Link>
+        </div>
+      </section>;
+    })}
+    <Link href="/#portafolio" className={styles.contact}><Text>Explorar proyectos</Text> <Arrow /></Link>
+  </div>;
 }

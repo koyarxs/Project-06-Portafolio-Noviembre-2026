@@ -1,3 +1,5 @@
+import { projectOriginLabels, type ProjectOrigin } from './project-origins';
+
 export type AssistantReply = { text: string; links?: readonly { label: string; href: string }[] };
 export type AssistantTopic = { group: string; question: string; terms: readonly string[]; reply: AssistantReply };
 export type AssistantProject = {
@@ -5,6 +7,7 @@ export type AssistantProject = {
   status: { id: string; label: string; newInPortfolio?: boolean };
   layers: readonly { label: string; technologies: readonly string[] }[];
   repository: string; private: boolean; site?: string;
+  origin: ProjectOrigin;
 };
 export type AssistantKnowledge = {
   projects: readonly AssistantProject[];
@@ -42,6 +45,11 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
   const text = normalize(input);
   const { projects, faqs, profile: owner } = knowledge;
   const has = (pattern: RegExp) => pattern.test(text);
+  const result = (text: string, links?: AssistantReply['links']) => ({ reply: { text, links } });
+  if (has(/\b(?:life (?:and )?code|blog|diario personal)\b/)) {
+    const diary = knowledge.topics.find(topic => topic.group === 'Life & Code');
+    if (diary) return { reply: diary.reply };
+  }
   if (has(/que (?:preguntas|te puedo preguntar|puedo preguntarte|puedes responder)|como (?:te )?uso|^ayuda$/)) {
     return { reply: {
       text: 'Puedes preguntarme por la historia de Yerko, sus trabajos, estudios y credenciales, los servicios de Veltrix o cualquiera de los proyectos. Por ejemplo: «¿Qué hizo en el Hospital Gustavo Fricke?», «¿Dónde estudió?» o «¿Qué proyectos usan PostgreSQL?». En Explorar preguntas tienes más ideas.',
@@ -63,8 +71,8 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
 
   if (mentioned.length === 1) {
     const [project] = mentioned;
-    let reply: AssistantReply = { text: `${project.description}\n\nEstado: ${project.status.label}.`, links: [projectLink(project)] };
-    if (video || evidence) reply = { text: 'Puedes revisar el proyecto en el enlace disponible.', links: [projectLink(project)] };
+    let reply: AssistantReply = { text: `${project.description}\n\nTipo: ${projectOriginLabels[project.origin]}. Estado: ${project.status.label}.`, links: [projectLink(project)] };
+    if (video || evidence) reply = { text: 'Desde la tarjeta puedes abrir el repositorio o el sitio del proyecto cuando esté disponible.', links: [projectLink(project)] };
     else if (github) reply = { text: project.private ? `El repositorio de ${project.name} requiere acceso.` : `Repositorio de ${project.name}.`, links: [{ label: 'Abrir GitHub', href: project.repository }] };
     else if (tech) reply = { text: project.layers.map(layer => `${layer.label}: ${layer.technologies.join(', ')}`).join('\n\n'), links: [projectLink(project)] };
     else if (has(/como funciona|arquitectura|flujo|como (?:lo |se )?hic|implement/)) reply = {
@@ -83,7 +91,18 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
     links: mentioned.map(project => projectLink(project)),
   } };
 
-  const result = (text: string, links?: AssistantReply['links']) => ({ reply: { text, links } });
+  if (has(/\b(?:proyectos?|portfolio|portafolio|trabajos?)\b/)) {
+    const origin = has(/\bclientes?\b/) ? 'client' : has(/\bpersonales?\b/) ? 'personal' :
+      has(/\bacademic[oa]s?\b/) ? 'academic' : has(/\bcolaborativ[oa]s?\b/) ? 'collaborative' : null;
+    if (origin) {
+      const entries = projects.filter(project => project.origin === origin);
+      return result(`${projectOriginLabels[origin]} · ${entries.length}\n${entries.map(project => `• ${project.name}`).join('\n')}`,
+        [portfolio, ...entries.map(projectLink)]);
+    }
+  }
+  if (has(/\b(?:agendar|agenda|agendamiento|reservar|reunion|meeting)\b/)) {
+    return result('En Agendar reunión puedes revisar las fechas y horas disponibles, elegir tu zona horaria y confirmar una reserva.', [{ label: 'Agendar reunión', href: '/contacto/agendar' }]);
+  }
   if (has(/\b(?:cv|curriculum|hoja de vida)\b/)) return result('Puedes descargar el CV de Yerko Barrera y revisar su trayectoria.', [{ label: 'Descargar CV (PDF)', href: '/documents/Yerko-Barrera-CV.pdf' }, { label: 'Ver Trayectoria', href: '/experiencia' }]);
   if (has(/contact|correo|mail|whatsapp|cotiz|presupuesto|precio|plazo/)) {
     const faq = faqTerms[3].test(text) ? faqs[3] : undefined;
@@ -114,13 +133,13 @@ export function replyTo(input: string, knowledge: AssistantKnowledge, previousPr
     const usedIn = projects.filter(project => project.layers.some(layer => layer.technologies.some(name => contains(normalize(name), target))));
     if (usedIn.length) return result(`Tecnología documentada en ${usedIn.length} proyecto${usedIn.length === 1 ? '' : 's'}. Puedes revisar el stack completo de cada uno aquí.`, usedIn.map(project => projectLink(project)));
   }
-  if (tech) return result('Mi stack reúne frontend, backend, bases de datos, pruebas, DevOps, seguridad, herramientas y cloud. Las fichas indican qué tecnologías usa cada proyecto.', [stack, portfolio]);
+  if (tech) return result('Mi stack reúne frontend, backend, bases de datos, pruebas, DevOps, seguridad, herramientas y cloud. Puedes revisar los detalles técnicos en los repositorios disponibles.', [stack, portfolio]);
   if (github) return result('En GitHub puedes revisar los repositorios públicos de Yerko y, en Portafolio, encontrar el enlace de cada proyecto.', [{ label: 'GitHub de Yerko', href: owner.github }, portfolio]);
   if (has(/linkedin|redes sociales/)) return result('Puedes encontrar a Yerko en LinkedIn y GitHub.', [{ label: 'LinkedIn', href: owner.linkedin }, { label: 'GitHub', href: owner.github }]);
   const faqIndex = faqTerms.findIndex(pattern => pattern.test(text));
   const faq = faqs[faqIndex];
   if (faq) return result(faq.answer, faq.href ? [{ label: 'Ver proyectos', href: faq.href }] : [contact, faqLink]);
   if (has(/proyectos|portafolio|portfolio/)) return result(`Puedes explorar ${projects.length} proyectos. ¿Cuál te interesa?`, projects.map(project => projectLink(project)));
-  if (has(/^(?:hola|buenas|buenos dias|buenas tardes|hey)(?:\s|$)/)) return result('¡Hola! Pregúntame por un proyecto, una tecnología, los videos disponibles o el CV de Yerko.', [portfolio, stack]);
+  if (has(/^(?:hola|buenas|buenos dias|buenas tardes|hey)(?:\s|$)/)) return result('¡Hola! Pregúntame por los proyectos, los servicios, la trayectoria de Yerko o cómo agendar una reunión.', [portfolio, contact]);
   return { ...result('No encontré una respuesta para esa pregunta en el portafolio. Prueba con el nombre de un proyecto o una tecnología. Si necesitas conversar sobre algo específico, puedes escribirle a Yerko.', [portfolio, faqLink, contact]), unmatched: true };
 }

@@ -39,8 +39,32 @@
 .site-header .navigation .nav-service-toggle .nav-icon-chevron { display:block; width:11px; height:11px; margin-left:4px; color:currentColor; transition:transform .25s; }.nav-service-toggle[aria-expanded=true] .nav-icon-chevron { transform:rotate(180deg); }
 .site-header .navigation .nav-contact { display:flex; align-items:center; justify-content:center; gap:14px; margin:0 0 0 19px; min-height:32px; padding:8px 25px; border:1px solid #a6b7cc; border-radius:4px; background:#fff; color:#173e6e; box-shadow:none; font-size:12px; font-weight:750; letter-spacing:-.01em; line-height:1.5; transition:background .25s,color .25s,border-color .25s; }
 .site-header .navigation .nav-contact:hover { background:#123f78; color:#fff; border-color:#123f78; box-shadow:0 4px 12px #1f5c9d18; }.site-header .navigation .nav-contact[aria-current='page'] { background:#eaf4ff; color:#1766aa; border-color:#8db7e0; }.site-header .navigation .nav-contact::after { display:none; }
-.nav-services { position:relative; }.nav-service-panel { position:absolute; top:calc(100% + 7px); left:0; width:270px; padding:16px; border:1px solid #dce7f4; border-radius:12px; background:#fff; box-shadow:0 16px 40px #173b6a24; z-index:5; }.nav-service-panel[hidden] { display:none; }.nav-service-heading { display:block; padding:0 9px 10px; color:#7b94b0; font:8px/1.6 Consolas,monospace; letter-spacing:.1em; }
-.site-header .navigation .nav-service-panel a { display:block; padding:11px 9px; font-size:12px; line-height:1.6; color:#24496f; border-radius:7px; }.site-header .navigation .nav-service-panel a:hover { background:#f0f7ff; color:#047dc7; }.nav-service-panel small { display:block; margin-top:3px; color:#7d90a7; font-size:10px; font-weight:400; }
+.nav-services { position:relative; }
+.nav-service-panel {
+  position:absolute; z-index:5; top:calc(100% + 6px); inset-inline-start:0; width:244px;
+  display:grid; grid-template-rows:0fr; border:1px solid #dce7f4; border-radius:11px;
+  background:#fff; box-shadow:0 12px 30px #173b6a20;
+  opacity:0; visibility:hidden; transform:translateY(-5px);
+  transition:grid-template-rows .25s ease,opacity .25s ease,transform .25s ease,visibility .25s;
+}
+.nav-service-panel[data-open=true] {
+  grid-template-rows:1fr; opacity:1; visibility:visible; transform:none;
+}
+.nav-service-content { display:block; min-height:0; overflow:hidden; }
+.nav-service-links { display:grid; padding:4px 10px; }
+.site-header .navigation .nav-service-panel a {
+  display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 7px;
+  min-height:44px; border-bottom:1px solid #e2eaf3; color:#173857;
+  font-size:.8rem; font-weight:650; line-height:1.45;
+}
+.site-header .navigation .nav-service-panel a:last-child { border-bottom:0; }
+.site-header .navigation .nav-service-panel a.nav-service-overview { color:#195f98; font-weight:800; }
+.site-header .navigation .nav-service-panel a:hover,
+.site-header .navigation .nav-service-panel a[aria-current] { background:#f2f7fc; color:#155b94; }
+.site-header .navigation .nav-service-panel a[aria-current] { box-shadow:inset 2px 0 #347daf; }
+.site-header .navigation .nav-service-panel a:focus-visible { outline-offset:-3px; }
+.site-header .navigation .nav-service-panel a .nav-icon { display:block; flex:none; width:13px; height:13px; color:#456f96; }
+.nav-service-panel a .nav-icon-chevron { rotate:-90deg; }
 .site-header a:focus-visible,.site-header button:focus-visible { outline:2px solid #228fdf; outline-offset:3px; }
 .site-header .menu-toggle, .nav-language-title, .nav-language summary .nav-icon-chevron { display:none; }
 .nav-language { position:relative; color:#234164; flex:none; }
@@ -117,15 +141,16 @@ html { scroll-padding-top:60px; }
   .nav-services { display:contents; }
   .site-header .navigation .nav-entry>a,.site-header .navigation .nav-service-toggle,
   .site-header .navigation .nav-contact {
-    justify-content:flex-start; min-width:0; width:100%; min-height:47px; gap:8px;
+    justify-content:flex-start; min-width:0; width:100%; min-height:54px; gap:8px;
     margin:0; padding:8px 0; border:0; border-bottom:1px solid #e0e7ef; border-radius:0;
     background:#fff; color:#142c48; font-size:.82rem; font-weight:800; letter-spacing:.01em;
     text-transform:uppercase; white-space:normal; text-align:start;
   }
   .site-header .navigation .nav-entry>a::after { display:none; }
-  .site-header .navigation .nav-entry>a[aria-current]::after {
-    display:block; inset:auto auto -1px 0; width:27px; height:2px; border-radius:0;
-    background:#347daf;
+  .site-header .navigation .nav-entry>a[aria-current]::after,
+  .site-header .navigation .nav-service-toggle.is-current::after {
+    content:''; position:absolute; display:block; inset:auto auto -1px 0; width:31px;
+    height:3px; border-radius:0; background:#347daf;
   }
   .site-header .navigation .nav-entry>a[aria-current],.site-header .navigation .nav-entry>a:hover,
   .site-header .navigation .nav-service-toggle:hover,.site-header .navigation .nav-service-toggle[aria-expanded=true],
@@ -141,15 +166,12 @@ html { scroll-padding-top:60px; }
 
   .nav-service-panel {
     position:static; width:auto; margin:0; padding:0; border:0;
-    border-radius:0; background:transparent; box-shadow:none;
+    border-radius:0; background:transparent; box-shadow:none; transform:none;
   }
   .nav-service-links {
-    display:block; margin:6px 0 8px; padding:4px 0 4px 12px;
+    margin:4px 0 7px; padding:1px 8px 1px 9px; background:#f8fbff;
     border-inline-start:2px solid #c7dbea;
   }
-  .nav-service-heading { padding:0 7px 2px; color:#466380; font-size:9px; }
-  .site-header .navigation .nav-service-panel a { padding:7px; min-height:40px; white-space:normal; }
-  .nav-service-panel small { margin-top:1px; color:#496981; }
 
   .nav-language { margin:8px 1px 11px; }
   .nav-language summary {
@@ -181,6 +203,3 @@ html { scroll-padding-top:60px; }
 /* Shared brand styles used by the existing project reverse. */
 .veltrix-reference-logo { display:block; width:246px; height:68px; flex:none; background:url('/images/veltrix-navbar-reference.png') -35.2px -11px / 1194.6px 398.2px no-repeat; }
 .veltrix-stacked-name { display:block; text-align:center; font-size:11px; line-height:1.1; font-weight:850; letter-spacing:.05em; color:#122744; }.veltrix-stacked-name small { display:block; margin-top:3px; font-size:6px; font-weight:650; letter-spacing:.34em; padding-left:.34em; color:#526a86; }
-.services-page { padding-block:65px; }.services-page h1 { font-size:clamp(32px,4vw,52px); line-height:1.15; letter-spacing:-.05em; margin:20px 0; }.services-page h1>span { color:#216ee3; }.services-lead { max-width:600px; color:#61748b; line-height:1.9; font-size:14px; }.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:45px 0; }.services-grid section { scroll-margin-top:120px; padding:28px; border:1px solid #dbe6f3; border-radius:18px; background:#f7faff; }.services-grid section>span { color:#7e9abd; font:12px monospace; }.services-grid h2 { margin:20px 0 14px; font-size:20px; color:#193b64; }.services-grid p { font-size:13px; line-height:1.9; color:#61748b; }.services-grid a { display:inline-block; margin-top:22px; font-size:12px; font-weight:650; color:#176bda; }
-
-@media(max-width:1100px) { .services-grid { grid-template-columns:1fr; } }

@@ -33,6 +33,7 @@
 }
 
 .service {
+  scroll-margin-block-start: 24px;
   display: grid;
   grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
   grid-template-areas: "image copy";

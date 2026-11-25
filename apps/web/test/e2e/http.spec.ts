@@ -105,3 +105,56 @@ test('accepts the actual local origin even when Next normalizes its internal URL
   const response = await request.post('/api/visitors',{ headers:{ Origin:'http://127.0.0.1:3101' } });
   expect(response.status()).not.toBe(403);
 });
+
+test('serves Life & Code with independent chrome, filtered entries and canonical article metadata', async ({ request }) => {
+  test.skip(process.env.LIFE_CODE_MAINTENANCE !== '0', 'Run with LIFE_CODE_MAINTENANCE=0 to test the reopened blog.');
+  const home = await request.get('/');
+  expect(await home.text()).toContain('href="/life-and-code"');
+  const blog = await request.get('/life-and-code');
+  expect(blog.status()).toBe(200);
+  const html = await blog.text();
+  expect(html).toContain('El diario de Yerko Barrera Pantoja');
+  expect(html).toContain('aria-label="Life &amp; Code"');
+  expect(html).not.toMatch(/<header class="site-header[ ">]/);
+  const filtered = await request.get('/life-and-code/anime?q=kimetsu');
+  const catalogue = await filtered.text();
+  expect(catalogue).toContain('Kimetsu no Yaiba');
+  expect(catalogue).not.toContain('>Dragon Ball Z<');
+  const article = await request.get('/life-and-code/diario/bienvenidos-a-life-and-code');
+  expect(article.status()).toBe(200);
+  expect(await article.text()).toContain('property="og:type" content="article"');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(await sitemap.text()).toContain('/life-and-code/diario/bienvenidos-a-life-and-code');
+  expect((await request.get('/life-and-code/diario/borrador-inexistente')).status()).toBe(404);
+});
+
+test('protects the Life & Code administrative endpoints and blocks cross-site writes', async ({ request }) => {
+  test.skip(process.env.LIFE_CODE_MAINTENANCE !== '0', 'Run with LIFE_CODE_MAINTENANCE=0 to test the reopened blog.');
+  expect((await request.get('/api/life-code/entries')).status()).toBe(403);
+  expect((await request.get('/api/life-code/settings', { headers: { Cookie: 'lc-owner=forged' } })).status()).toBe(403);
+  const panel = await request.get('/life-and-code/panel');
+  expect(await panel.text()).toContain('noindex');
+  expect((await request.post('/api/life-code/discussion', {
+    headers: { Origin: 'https://untrusted.example' }, data: { operation: 'like' },
+  })).status()).toBe(403);
+});
+
+test('shows branded Life & Code maintenance and pauses its deep links and API', async ({ request }) => {
+  test.skip(process.env.LIFE_CODE_MAINTENANCE === '0', 'Maintenance is disabled in this run.');
+  const home = await request.get('/');
+  expect(await home.text()).toContain('href="/life-and-code"');
+  const notice = await request.get('/life-and-code');
+  expect(notice.status()).toBe(200);
+  const html = await notice.text();
+  expect(html).toContain('Life &amp; Code en mantenimiento');
+  expect(html).toContain('veltrix-footer-logo.webp');
+  expect(html).toContain('noindex');
+  for (const path of ['/life-and-code/diario', '/life-and-code/diario/bienvenidos-a-life-and-code', '/life-and-code/panel']) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe('/life-and-code');
+  }
+  expect((await request.get('/api/life-code/session')).status()).toBe(503);
+  const sitemap = await request.get('/sitemap.xml');
+  expect(await sitemap.text()).not.toContain('/life-and-code');
+});

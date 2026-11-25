@@ -4,6 +4,8 @@ import { CollectionFilter } from './collection-filter';
 import { publicWork, owner } from '../lib/owner';
 import styles from './public-work.module.css';
 import { projectStories, type FeaturedSlug } from '../lib/featured-project-stories';
+import { projectOriginBySlug, projectOriginLabels, projectOrigins } from '../lib/project-origins';
+import { PortfolioRibbonWalk } from './portfolio-ribbon-walk';
 function GithubMark() {
   return <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.4-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.57 0-1.23.44-2.23 1.16-3.01-.12-.28-.5-1.43.11-2.97 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.69.11 2.97.72.78 1.16 1.78 1.16 3.01 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.21c0 .3.21.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>;
 }
@@ -46,22 +48,22 @@ const projectStates = [
   { id: 'development', label: 'En desarrollo', color: 'blue', icon: 'M8 6l-6 6 6 6m8-12 6 6-6 6m-2-15-4 18' },
   { id: 'pending', label: 'Pendientes', color: 'amber', icon: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' },
 ] as const;
+const newProjects = { id: 'new', label: 'Nuevos', color: 'violet', icon: 'm12 2 2.8 6.1 6.7.8-4.9 4.6 1.4 6.5-6-3.3-6 3.3 1.4-6.5L2.5 9l6.7-.8L12 2Z' };
 const projectAreas = [
   { id: 'salud', label: 'Salud', color: 'rose', icon: 'M12 21 4.3 13.3a5.2 5.2 0 0 1 7.3-7.4l.4.4.4-.4a5.2 5.2 0 1 1 7.3 7.4ZM8 12h2l1-2 2 4 1-2h2' },
   { id: 'veterinaria', label: 'Veterinaria', color: 'violet', icon: 'M8 14c1-2 2-3 4-3s3 1 4 3l2 3c1 2-1 4-3 3l-3-1-3 1c-2 1-4-1-3-3zM5 10v.5m4-5V7m6-1.5V7m4 3v.5' },
   { id: 'pyme', label: 'Pyme', color: 'blue', icon: 'M4 11v10h16V11M3 8l2-5h14l2 5v3a3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 3 11ZM3 8h18M10 21v-6h4v6' },
-  { id: 'personal', label: 'Personal', color: 'violet', icon: 'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21a8 8 0 0 1 16 0' },
   { id: 'finanzas', label: 'Finanzas', color: 'teal', icon: 'M4 4v16h16M8 15l4-4 3 2 5-6' },
   { id: 'deporte', label: 'Deporte', color: 'amber', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 5l12 14M5 18 19 6M3 11c5 2 9-2 9-8m0 18c0-6 4-10 9-8' },
   { id: 'drones', label: 'Drones', color: 'cyan', icon: 'M2 6h6m8 0h6M5 6v5l4 2m10-7v5l-4 2M8 12h8v6H8zM11 15h2M6 18h12' },
 ] as const;
 const areasByProject: Record<FeaturedSlug, readonly (typeof projectAreas)[number]['id'][]> = {
-  pawly: ['salud', 'veterinaria', 'personal'],
-  zenvik: ['pyme', 'personal'],
+  pawly: ['salud', 'veterinaria'],
+  zenvik: ['pyme'],
   fraudshield: ['finanzas'],
   'falta-uno': ['deporte'],
   flymaster: ['drones'],
-  'portafolio-profesional': ['personal'],
+  'portafolio-profesional': [],
 };
 type ProjectStatus = (typeof projectStates)[number]['id'] | 'unconfirmed';
 export const projectStatuses: Record<FeaturedSlug, { id: ProjectStatus; label: string; newInPortfolio?: boolean }> = {
@@ -70,8 +72,9 @@ export const projectStatuses: Record<FeaturedSlug, { id: ProjectStatus; label: s
   fraudshield: { id: 'complete', label: 'MVP académico estable' },
   'falta-uno': { id: 'development', label: 'En desarrollo' },
   flymaster: { id: 'complete', label: 'Sitio publicado' },
-  'portafolio-profesional': { id: 'development', label: 'En desarrollo local', newInPortfolio: true },
+  'portafolio-profesional': { id: 'development', label: 'Publicado · mejoras en curso', newInPortfolio: true },
 };
+const ribbonLabels = { complete: 'Completado', development: 'En desarrollo', pending: 'Pendiente', new: 'Nuevo', unconfirmed: 'Estado por confirmar' };
 function projectTitle(project: Project) {
   return project.slug === 'pawly' ? 'Clínica Veterinaria Porvenir' : project.name;
 }
@@ -89,12 +92,15 @@ export function PublicWork() {
   const orderedProjects = [...featuredProjects].sort((first, second) =>
     Number(Boolean(projectStatuses[second.slug].newInPortfolio)) -
     Number(Boolean(projectStatuses[first.slug].newInPortfolio)));
-  return <CollectionFilter label="Filtrar proyectos por estado" allLabel="Todos" options={projectStates} areas={projectAreas}
+  return <PortfolioRibbonWalk><CollectionFilter label="Filtrar proyectos por estado" allLabel="Todos" options={[...projectStates, newProjects]} areas={projectAreas} origins={projectOrigins}
     gridClassName={styles.grid} showCounts items={orderedProjects.map(p => {
       const status = projectStatuses[p.slug];
+      const ribbon = status.newInPortfolio ? 'new' : status.id;
+      const origin = projectOriginBySlug[p.slug];
       const { width, height } = projectStories[p.slug].cover;
-      return { id: p.slug, category: status.id, areas: areasByProject[p.slug], content:
-        <article className={styles.compactCard} aria-labelledby={'work-' + p.slug}>
+      return { id: p.slug, category: status.id, extraCategories: status.newInPortfolio ? ['new'] : undefined, origin, areas: areasByProject[p.slug], content:
+        <article className={styles.compactCard} aria-labelledby={'work-' + p.slug} data-ribbon-project={p.slug}>
+          <div className={styles.ribbon} data-ribbon={ribbon}><span><Text>{ribbonLabels[ribbon]}</Text></span></div>
           <div className={styles.monitor}>
             <div className={styles.monitorFrame}>
               <div className={styles.compactCover}>
@@ -111,6 +117,7 @@ export function PublicWork() {
           </div>
           <div className={styles.compactBody}>
             <h3 id={'work-' + p.slug}>{projectTitle(p)}</h3>
+            <span className={styles.origin} data-origin={origin}><Text>{projectOriginLabels[origin]}</Text></span>
             <p><Text>{projectSummaries[p.slug]}</Text></p>
             <div className={styles.compactActions}>
               <a className={styles.githubButton} href={p.href} target="_blank" rel="noopener noreferrer"
@@ -126,7 +133,7 @@ export function PublicWork() {
           </div>
         </article>
       };
-    })} />;
+    })} /></PortfolioRibbonWalk>;
 }
 export function PortfolioSection() {
   return <section id="portafolio" className={styles.section} aria-labelledby="portfolio-title">

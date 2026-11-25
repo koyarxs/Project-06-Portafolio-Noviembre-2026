@@ -4,6 +4,7 @@ import { projectStories } from '../lib/featured-project-stories';
 import { owner } from '../lib/owner';
 import { AssistantChat } from './assistant-chat';
 import { assistantSiteTopics } from '../lib/assistant-site-topics';
+import { projectOriginBySlug } from '../lib/project-origins';
 
 function liveChatUrl(value: string | undefined) {
   const link = value?.trim();
@@ -21,6 +22,7 @@ export function PortfolioAssistant() {
     layers: projectStories[project.slug].technologies,
     technical: projectStories[project.slug].technical,
     context: projectStories[project.slug].context,
+    origin: projectOriginBySlug[project.slug],
     repository: project.href,
     private: Boolean(project.private),
     site: project.site,

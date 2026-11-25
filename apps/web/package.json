@@ -8,7 +8,7 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx --test test/components.test.tsx test/contracts.test.ts",
+    "test": "tsx --test test/components.test.tsx test/contracts.test.ts test/life-code.test.tsx",
     "test:e2e": "playwright test",
     "cf:build": "opennextjs-cloudflare build && node scripts/worker-env.mjs",
     "cf:preview": "opennextjs-cloudflare preview",

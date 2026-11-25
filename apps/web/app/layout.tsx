@@ -7,7 +7,8 @@ import './site.css';
 import { EpicIntro } from '../components/epic-intro';
 import { Header, Footer } from '../components/shell';
 import { siteUrl } from '../lib/seo';
-import { LanguageProvider, Text } from '../components/language-provider';
+import { LanguageProvider } from '../components/language-provider';
+import { SiteFrame } from '../components/site-frame';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -18,5 +19,9 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#faf9f6' };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body className="min-h-screen flex flex-col"><LanguageProvider><EpicIntro /><div data-intro-content className="min-h-screen flex flex-col"><a className="skip-link" href="#contenido"><Text>Saltar al contenido</Text></a><Header /><main id="contenido" tabIndex={-1} className="flex-1">{children}</main><Footer /><VisitorRail /><PortfolioAssistant /></div></LanguageProvider></body></html>;
+  return <html lang="es" data-scroll-behavior="smooth"><body className="min-h-screen flex flex-col"><LanguageProvider>
+    <SiteFrame header={<Header />} footer={<Footer />} intro={<EpicIntro />} extras={<><VisitorRail /><PortfolioAssistant /></>}>
+      {children}
+    </SiteFrame>
+  </LanguageProvider></body></html>;
 }

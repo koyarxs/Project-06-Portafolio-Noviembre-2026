@@ -8,17 +8,18 @@ Portafolio profesional de **Yerko Andrés Barrera Pantoja**, Ingeniero en Comput
 
 ## Estado actual
 
-Actualizado el **23 de noviembre de 2026**. El frontend se publica en Cloudflare Workers. La portada, los destacados y el perfil usan contenido editorial. Los contadores públicos y la agenda usan Cloudflare D1. El catálogo conectado y las funciones de comunidad y moderación requieren NestJS y PostgreSQL.
+Actualizado el **25 de noviembre de 2026**. El frontend se publica en Cloudflare Workers. La portada, los destacados y el perfil usan contenido editorial. Los contadores públicos y la agenda usan Cloudflare D1. El catálogo conectado y las funciones de comunidad y moderación requieren NestJS y PostgreSQL.
 
 ## Secciones del portafolio
 
 - **Inicio y navegación** con portada animada, stack, menú móvil desplegable y selector de español, inglés y portugués de Brasil.
-- **Proyectos** con filtros, capturas en marcos de monitor y accesos a los repositorios o sitios publicados.
+- **Proyectos** con filtros y contadores por tipo, área y estado, cintas animadas, capturas en marcos de monitor y accesos a los repositorios o sitios publicados.
 - **Servicios y proceso de trabajo** con ilustraciones y explicaciones del alcance de cada servicio, desde la primera conversación hasta la entrega.
 - **Sobre mí y trayectoria** con relato profesional, fortalezas, línea de tiempo de experiencia y formación, títulos, idiomas y credenciales.
 - **Contacto y agendamiento** con canales profesionales, formulario compatible con Turnstile y agenda con zonas horarias, motivos de reunión, teléfonos internacionales y comprobante PDF. El correo se habilita con un remitente verificado en Resend.
 - **Preguntas frecuentes y Asistente Veltrix** con respuestas sobre proyectos, servicios, tecnologías y contacto. El chat puede usar el modelo local del navegador para reconocer consultas cuando está disponible y admite un enlace opcional de atención humana mediante `TAWK_DIRECT_CHAT_URL`.
 - **Visitas y Me gusta** con contadores persistentes de navegadores únicos y un voto activo por navegador. La API de comunidad conserva comentarios, respuestas, reacciones, adjuntos, reportes y moderación.
+- **Life & Code** con acceso desde el menú y una pantalla de mantenimiento mientras se prepara el diario personal.
 
 ## Capturas de la versión actual
 
@@ -42,6 +43,8 @@ Actualizado el **23 de noviembre de 2026**. El frontend se publica en Cloudflare
 
 [Portada móvil](docs/images/actual-movil.jpg) · [Menú móvil con Servicios](docs/images/actual-menu-movil.jpg) · [Selector de idioma](docs/images/actual-selector-idioma.jpg)
 
+[Proyectos de cliente y filtros en móvil](docs/images/movil-proyectos-cliente.jpg) · [Asistente compacto](docs/images/movil-asistente-veltrix.jpg) · [Life & Code en mantenimiento](docs/images/movil-life-and-code.jpg)
+
 ## Proyectos destacados
 
 | Proyecto | Qué muestra | Tecnologías principales | Enlaces y captura |
@@ -54,6 +57,8 @@ Actualizado el **23 de noviembre de 2026**. El frontend se publica en Cloudflare
 | **Portafolio profesional** | Sitio de YB Veltrix Solutions con trayectoria, proyectos, agenda y contadores | Next.js · Cloudflare Workers · D1 · NestJS · PostgreSQL | [Captura](docs/images/actual-inicio.jpg) |
 
 El enlace al repositorio privado de FlyMaster requiere autorización; no se publica su código en este portafolio. Los destacados editoriales se publican en `/proyectos/destacados/[slug]`. Sus datos y fichas se mantienen en `apps/web/lib/owner.ts`, `apps/web/lib/featured-project-stories.ts` y `apps/web/components/public-work.tsx`. El catálogo conectado a la API se consulta en `/proyectos`.
+
+En Inicio, el portafolio permite combinar los filtros de tipo, área y estado. Los contadores responden a la selección. FlyMaster aparece como proyecto de cliente, Pawly, Zenvik y el portafolio como personales, FraudShield como académico y Falta Uno como colaborativo. La cinta de cada tarjeta muestra su estado o si acaba de incorporarse al portafolio.
 
 ## Arquitectura y stack del repositorio
 
@@ -162,6 +167,7 @@ Las capturas de esta versión se tomaron en Chrome con el portafolio ejecutándo
 ## Documentación y recursos
 
 - [Despliegue del frontend con Cloudflare Workers y GitHub](docs/cloudflare.md)
+- [Life & Code, panel de autor y configuración del Worker](docs/life-and-code.md)
 - [Frontend y fuentes de contenido](docs/frontend.md)
 - [Navbar y horario de atención](docs/navbar-design.md)
 - [Stack y banner](docs/technology-stack.md) · [Logos y licencias](docs/stack-assets.md)

@@ -6,9 +6,12 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { NavIcon, type NavIconName } from './nav-icon';
 import { useLanguage } from './language-provider';
 import { navigationLocales, type NavigationLocale } from './navigation-locales';
+import { services as portfolioServices } from '../lib/portfolio-services';
 
-const links: readonly [string, NavIconName][] = [['/', 'home'], ['/#stack', 'stack'], ['/#portafolio', 'stack'], ['/sobre-mi', 'person'], ['/experiencia', 'career']];
-const serviceAnchors = ['desarrollo-web', 'sistemas', 'integraciones'] as const;
+const links: readonly [string, NavIconName][] = [['/', 'home'], ['/#stack', 'stack'], ['/#portafolio', 'stack'], ['/sobre-mi', 'person'], ['/experiencia', 'career'], ['/life-and-code', 'journal']];
+const serviceLinks = portfolioServices.map(([id, , title]) => ({ id, href: `/#${id}`, title }));
+const serviceOverview = '/#servicios';
+const homeSections = ['stack', 'servicios', ...serviceLinks.map(({ id }) => id), 'portafolio'];
 // Keep this breakpoint aligned with the mobile rules in navbar.css.
 const mobileQuery = '(max-width: 1100px)';
 const isMobileViewport = () => window.matchMedia(mobileQuery).matches;
@@ -21,7 +24,7 @@ function subscribeToViewport(callback: () => void) {
 
 export function Navigation() {
   const path = usePathname();
-  const { locale, select } = useLanguage();
+  const { locale, select, t } = useLanguage();
   const copy = navigationLocales[locale];
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -43,11 +46,11 @@ export function Navigation() {
   function followLink(href: string) {
     closeAll();
     const [pathname, id] = href.split('#');
-    if (isMobile && id) setPendingAnchor({ pathname, id });
+    if (id) setPendingAnchor({ pathname, id });
   }
 
   useEffect(() => {
-    if (!isMobile || open || !pendingAnchor || path !== pendingAnchor.pathname) return;
+    if (open || !pendingAnchor || path !== pendingAnchor.pathname) return;
 
     // The in-flow menu changes the anchor's position until its closing transition finishes.
     let cancelled = false;
@@ -60,19 +63,18 @@ export function Navigation() {
       });
     });
     return () => { cancelled = true; cancelAnimationFrame(frame); };
-  }, [isMobile, open, path, pendingAnchor]);
+  }, [open, path, pendingAnchor]);
   useEffect(() => {
-    if (path !== '/') return;
-    const stack = document.getElementById('stack');
-    const portfolio = document.getElementById('portafolio');
+    if (path !== '/' || (isMobile && open)) return;
+    const sections = homeSections.map(id => document.getElementById(id)).reverse();
     const update = () => {
-      const reached = (element: HTMLElement | null) => element && element.getBoundingClientRect().top <= 110;
-      setSection(reached(portfolio) ? '/#portafolio' : reached(stack) ? '/#stack' : '/');
+      const current = sections.find(element => element && element.getBoundingClientRect().top <= 110);
+      setSection(current ? `/#${current.id}` : '/');
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, [path]);
+  }, [isMobile, open, path]);
   useEffect(() => {
     if (!servicesOpen || isMobile) return;
     const outside = (event: PointerEvent) => { if (!services.current?.contains(event.target as Node)) setServicesOpen(false); };
@@ -97,6 +99,8 @@ export function Navigation() {
       document.removeEventListener('keydown', handleKey);
     };
   }, [open, closeAll]);
+  const servicesCurrent = path === '/servicios' || (path === '/' &&
+    (section === serviceOverview || serviceLinks.some(({ href }) => href === section)));
   return <>
     <Link href="/" className="header-compact-brand" aria-label="YB Veltrix Solutions, inicio" onClick={closeAll}>
       <span className="header-brand-logo" aria-hidden="true" />
@@ -113,23 +117,25 @@ export function Navigation() {
             {index === 3 && <div className="nav-services" ref={services} onBlur={event => {
               if (!isMobile && !event.currentTarget.contains(event.relatedTarget as Node | null)) setServicesOpen(false);
             }}>
-              <button ref={servicesButton} type="button" className={`nav-service-toggle${path === '/servicios' ? ' is-current' : ''}`} aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen(previous => !previous)}><NavIcon name="services" />{copy.services}<NavIcon name="chevron" /></button>
-              <div id="services-navigation" className="nav-service-panel" data-open={servicesOpen}
-                hidden={!isMobile && !servicesOpen} inert={!servicesOpen}>
+              <button ref={servicesButton} type="button" className={`nav-service-toggle${servicesCurrent ? ' is-current' : ''}`} aria-expanded={servicesOpen} aria-controls="services-navigation" onClick={() => setServicesOpen(previous => !previous)}><NavIcon name="services" />{copy.services}<NavIcon name="chevron" /></button>
+              <div id="services-navigation" className="nav-service-panel" data-open={servicesOpen} inert={!servicesOpen}>
                 <div className="nav-service-content">
                   <div className="nav-service-links">
-                    <span className="nav-service-heading">{copy.serviceHeading}</span>
-                    {copy.serviceItems.map(([title, description], item) => {
-                      const href = `/servicios#${serviceAnchors[item]}`;
-                      return <Link key={href} href={href} scroll={!isMobile} onNavigate={() => followLink(href)}>
-                        {title}<small>{description}</small>
-                      </Link>;
-                    })}
+                    <Link className="nav-service-overview" href={serviceOverview} scroll={false}
+                      aria-current={path === '/' && section === serviceOverview ? 'location' : undefined}
+                      onNavigate={() => followLink(serviceOverview)}>
+                      {copy.servicesOverview}<NavIcon name="arrow" />
+                    </Link>
+                    {serviceLinks.map(({ href, title }) => <Link key={href} href={href} scroll={false}
+                      aria-current={path === '/' && section === href ? 'location' : undefined}
+                      onNavigate={() => followLink(href)}>
+                      {t(title)}<NavIcon name="chevron" />
+                    </Link>)}
                   </div>
                 </div>
               </div>
             </div>}
-            <Link href={href} scroll={!isMobile || !href.includes('#')} onNavigate={() => followLink(href)}
+            <Link href={href} scroll={!href.includes('#')} onNavigate={() => followLink(href)}
               aria-current={(path === '/' ? (section || '/') === href : path === href || (href !== '/' && path.startsWith(`${href}/`))) ? (href.includes('#') ? 'location' : 'page') : undefined}>
               <NavIcon name={icon} />{copy.links[index]}<Pending label={copy.loading} />
             </Link>

@@ -191,6 +191,8 @@
 
 @media (max-width: 760px) {
   .page { padding-block-start: 43px; }
+  .introActions a, .form button[type='submit'], .socials a { min-height: 44px; }
+  .form :is(input, select), .timeZone select { min-height: 44px; }
   .layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'form' 'social';
@@ -200,12 +202,18 @@
   .schedulerPortrait img { width: 64px; height: 64px; }
 }
 @media (max-width: 480px) {
-  .form :is(input, select, textarea) { font-size: 1rem; }
+  .form :is(input, select, textarea), .timeZone select { font-size: 1rem; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .phoneFields { grid-template-columns: minmax(0, 1fr); }
   .calendarLayout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .monthBar { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .monthBar button { width: 40px; height: 40px; }
+  .calendarGrid button { min-height: 36px; }
+  .timeZone { grid-template-columns: auto minmax(0, 1fr); }
+  .timeZone select { grid-column: 1 / -1; }
   .timeColumn { border-left: 0; padding: 12px 0 0; border-top: 1px solid #e1e9f3; }
   .timeGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: none; }
+  .timeGrid button { min-height: 40px; }
   .timeRow:has(.nextStep) { grid-column: 1 / -1; }
 }
 

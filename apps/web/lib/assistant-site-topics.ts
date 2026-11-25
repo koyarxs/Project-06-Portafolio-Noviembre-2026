@@ -2,11 +2,12 @@ import { careerCertifications, careerEducation, careerExperience, founder } from
 import { professionalBiography, technologyGroups, cloudPlatforms } from './professional-profile';
 import { services } from './portfolio-services';
 import type { AssistantTopic } from './assistant-replies';
+import { lifeCodeInMaintenance } from './life-code/maintenance';
 
 const careerLink = { label: 'Ver Trayectoria', href: '/experiencia' };
 const profileLink = { label: 'Conocer a Yerko', href: '/sobre-mi' };
 const stackLink = { label: 'Ver Mi stack', href: '/#stack' };
-const servicesLink = { label: 'Ver Servicios', href: '/servicios' };
+const servicesLink = { label: 'Ver Servicios', href: '/#servicios' };
 const contactLink = { label: 'Ir a Contacto', href: '/contacto' };
 
 export const assistantSiteTopics: readonly AssistantTopic[] = [
@@ -79,7 +80,7 @@ export const assistantSiteTopics: readonly AssistantTopic[] = [
   ...services.map(([id, , title, description]) => ({
     group: 'Veltrix y servicios', question: `¿Qué incluye ${title.toLowerCase()}?`,
     terms: [title],
-    reply: { text: description, links: [{ label: title, href: `/servicios#${id}` }, contactLink] },
+    reply: { text: description, links: [{ label: title, href: `/#${id}` }, contactLink] },
   })),
   {
     group: 'Veltrix y servicios', question: '¿Cómo trabaja Yerko en un proyecto?',
@@ -88,18 +89,18 @@ export const assistantSiteTopics: readonly AssistantTopic[] = [
       links: [profileLink, servicesLink, contactLink] },
   },
   {
-    group: 'Tecnologías y laboratorios', question: '¿Qué plataformas cloud aparecen en el sitio?',
+    group: 'Tecnologías', question: '¿Qué plataformas cloud aparecen en el sitio?',
     terms: ['cloud', 'cloudflare', 'netlify', 'computacion en la nube'],
     reply: { text: `Estas son las plataformas de nube de Mi stack:\n${cloudPlatforms.map(platform => `• ${platform.name}. ${platform.text}`).join('\n')}`, links: [stackLink] },
   },
   ...technologyGroups.map(group => ({
-    group: 'Tecnologías y laboratorios', question: `¿Qué usa Yerko en ${group.title}?`,
+    group: 'Tecnologías', question: `¿Qué usa Yerko en ${group.title}?`,
     terms: [`que usa en ${group.title}`, `tecnologias de ${group.title}`, `herramientas de ${group.title}`],
     reply: { text: group.detail, links: [stackLink] },
   })),
   {
-    group: 'Tecnologías y laboratorios', question: '¿Qué hay en Laboratorios?',
-    terms: ['laboratorios', 'laboratorios de seguridad', 'laboratorio de ciberseguridad', 'practica de seguridad'],
-    reply: { text: 'Laboratorios reúne documentación pública de prácticas autorizadas en seguridad, como metodología y medidas de mitigación cuando están disponibles.', links: [{ label: 'Ver Laboratorios', href: '/laboratorios' }] },
+    group: 'Life & Code', question: '¿Cómo puedo ver Life & Code?',
+    terms: ['life code', 'life and code', 'blog', 'diario personal'],
+    reply: { text: lifeCodeInMaintenance() ? 'Life & Code está en mantenimiento.' : 'Life & Code es el diario personal de Yerko.', links: [{ label: 'Life & Code', href: '/life-and-code' }] },
   },
 ];
