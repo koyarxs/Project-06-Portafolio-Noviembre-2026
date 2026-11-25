@@ -3339,6 +3339,9 @@
     "Filter projects by type",
     "Filtrar projetos por tipo"
   ],
+  "Tipo": ["Type", "Tipo"],
+  "Área": ["Area", "Área"],
+  "Estado": ["Status", "Status"],
   "Tipo de proyecto": [
     "Project type",
     "Tipo de projeto"

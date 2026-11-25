@@ -44,18 +44,18 @@ export const featuredProjects: readonly Project[] = [
   },
 ];
 const projectStates = [
-  { id: 'complete', label: 'Completados', color: 'teal', icon: 'M12 2l3 2 3.6.4 1 3.5 2.4 2.7-1.5 3.3.1 3.6-3.4 1.3L15 22l-3-1.1L9 22l-2.2-3.2-3.4-1.3.1-3.6L2 10.6l2.4-2.7 1-3.5L9 4zM8 12l2.5 2.5L16 9' },
-  { id: 'development', label: 'En desarrollo', color: 'blue', icon: 'M8 6l-6 6 6 6m8-12 6 6-6 6m-2-15-4 18' },
-  { id: 'pending', label: 'Pendientes', color: 'amber', icon: 'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' },
+  { id: 'complete', label: 'Completados' },
+  { id: 'development', label: 'En desarrollo' },
+  { id: 'pending', label: 'Pendientes' },
 ] as const;
-const newProjects = { id: 'new', label: 'Nuevos', color: 'violet', icon: 'm12 2 2.8 6.1 6.7.8-4.9 4.6 1.4 6.5-6-3.3-6 3.3 1.4-6.5L2.5 9l6.7-.8L12 2Z' };
+const newProjects = { id: 'new', label: 'Nuevos' };
 const projectAreas = [
-  { id: 'salud', label: 'Salud', color: 'rose', icon: 'M12 21 4.3 13.3a5.2 5.2 0 0 1 7.3-7.4l.4.4.4-.4a5.2 5.2 0 1 1 7.3 7.4ZM8 12h2l1-2 2 4 1-2h2' },
-  { id: 'veterinaria', label: 'Veterinaria', color: 'violet', icon: 'M8 14c1-2 2-3 4-3s3 1 4 3l2 3c1 2-1 4-3 3l-3-1-3 1c-2 1-4-1-3-3zM5 10v.5m4-5V7m6-1.5V7m4 3v.5' },
-  { id: 'pyme', label: 'Pyme', color: 'blue', icon: 'M4 11v10h16V11M3 8l2-5h14l2 5v3a3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0 3 3 0 0 1-4.5 0A3 3 0 0 1 3 11ZM3 8h18M10 21v-6h4v6' },
-  { id: 'finanzas', label: 'Finanzas', color: 'teal', icon: 'M4 4v16h16M8 15l4-4 3 2 5-6' },
-  { id: 'deporte', label: 'Deporte', color: 'amber', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6 5l12 14M5 18 19 6M3 11c5 2 9-2 9-8m0 18c0-6 4-10 9-8' },
-  { id: 'drones', label: 'Drones', color: 'cyan', icon: 'M2 6h6m8 0h6M5 6v5l4 2m10-7v5l-4 2M8 12h8v6H8zM11 15h2M6 18h12' },
+  { id: 'salud', label: 'Salud' },
+  { id: 'veterinaria', label: 'Veterinaria' },
+  { id: 'pyme', label: 'Pyme' },
+  { id: 'finanzas', label: 'Finanzas' },
+  { id: 'deporte', label: 'Deporte' },
+  { id: 'drones', label: 'Drones' },
 ] as const;
 const areasByProject: Record<FeaturedSlug, readonly (typeof projectAreas)[number]['id'][]> = {
   pawly: ['salud', 'veterinaria'],

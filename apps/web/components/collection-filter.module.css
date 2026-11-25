@@ -4,7 +4,7 @@
   gap:8px;
   margin:0 0 20px;
 }
-.controls button,.empty button,.areaOptions button {
+.controls button,.empty button {
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -23,43 +23,59 @@
 .controls button:hover,.empty button:hover { background:#f3f8ff; }
 .controls button[aria-pressed='true'] { background:#edf5ff; border-color:#4a82b8; color:#143f71; }
 .controls button:focus-visible,.empty button:focus-visible { outline:2px solid #1968b5; outline-offset:3px; }
-:is(.controls,.areaOptions) button svg {
+.controls button svg {
   flex:none; width:17px; height:17px; color:var(--filter-color,#2666a8);
   fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
 }
-:is(.controls,.areaOptions) button[data-color='teal'] { --filter-color:#087763; }
-:is(.controls,.areaOptions) button[data-color='violet'] { --filter-color:#7045ba; }
-:is(.controls,.areaOptions) button[data-color='amber'] { --filter-color:#a75104; }
-:is(.areaOptions,.controls[data-project-filters]) button svg {
-  width:25px;
-  height:25px;
-  padding:4px;
+.controls button[data-color='teal'] { --filter-color:#087763; }
+.controls button[data-color='violet'] { --filter-color:#7045ba; }
+.controls button[data-color='amber'] { --filter-color:#a75104; }
+.controls button span { min-width:20px; padding:1px 4px; border-radius:20px; text-align:center; background:#e7eff9; font-variant-numeric:tabular-nums; }
+.projectControls {
+  display:flex;
+  gap:8px;
+  width:min(100%,420px);
+  margin:0 0 16px;
+}
+.selectField { position:relative; flex:1; min-width:0; }
+.selectField:last-child { flex:1.2; }
+.selectField select {
+  appearance:none;
+  display:block;
+  width:100%;
+  min-height:40px;
+  padding:6px 27px 6px 11px;
+  border:1px solid #dce7f2;
   border-radius:8px;
-  background:linear-gradient(145deg,#ffffff9c,transparent),var(--icon-tint,#c7e0ff);
-  box-shadow:inset 0 -1px 0 #142b471c;
-  stroke-width:1.85;
+  background:#f5f8fc;
+  color:#223e60;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:650;
+  text-overflow:ellipsis;
+  cursor:pointer;
 }
-:is(.areaOptions,.controls[data-project-filters]) button[data-color='teal'] { --icon-tint:#a9ecd8; }
-:is(.areaOptions,.controls[data-project-filters]) button[data-color='violet'] { --icon-tint:#dac8ff; }
-:is(.areaOptions,.controls[data-project-filters]) button[data-color='amber'] { --icon-tint:#ffda9e; }
-:is(.areaOptions,.controls[data-project-filters]) button[data-color='rose'] { --icon-tint:#ffc3d5; --filter-color:#a32858; }
-:is(.areaOptions,.controls[data-project-filters]) button[data-color='cyan'] { --icon-tint:#a5e7f6; --filter-color:#135c82; }
-.areaFilter { margin-bottom:13px; padding-bottom:14px; border-bottom:1px solid #dce7f2; }
-.areaLabel { display:block; margin-bottom:9px; color:#395176; font-size:.76rem; font-weight:750; }
-.areaOptions { display:flex; flex-wrap:wrap; gap:6px 8px; }
-.areaOptions button { border-radius:30px; border-color:transparent; background:#f5f8fc; }
-.areaOptions button:hover { background:#eaf3ff; }
-.areaOptions button[aria-pressed='true'] {
-  border-color:var(--filter-color,#2666a8);
-  background:#edf5ff;
-  box-shadow:inset 0 -2px var(--filter-color,#2666a8);
+.selectField select:hover { background:#edf5ff; }
+.selectField select[data-active] { border-color:#4a82b8; background:#e8f2ff; color:#143f71; }
+.selectField select:focus-visible { outline:2px solid #1968b5; outline-offset:2px; }
+.selectField svg {
+  position:absolute;
+  top:50%;
+  right:8px;
+  width:14px;
+  height:14px;
+  translate:0 -50%;
+  fill:none;
+  stroke:#395176;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
 }
-.areaOptions button:focus-visible { outline:2px solid #1968b5; outline-offset:3px; }
-:is(.controls,.areaOptions) button span { min-width:20px; padding:1px 4px; border-radius:20px; text-align:center; background:#e7eff9; font-variant-numeric:tabular-nums; }
-@media (max-width: 640px) {
-  .areaOptions, .controls[data-project-filters] { gap: 6px; }
-  .areaOptions button, .controls[data-project-filters] button { min-height: 44px; padding-inline: 8px; gap: 5px; }
-  :is(.areaOptions,.controls[data-project-filters]) button svg { width: 20px; height: 20px; padding: 3px; border-radius: 5px; }
+@media (max-width:640px) {
+  .projectControls { gap:6px; }
+  .selectField select { min-height:44px; padding-inline:8px 21px; font-size:.76rem; }
+  .selectField svg { right:5px; }
 }
 .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .empty { padding:20px 0; color:#395176; }

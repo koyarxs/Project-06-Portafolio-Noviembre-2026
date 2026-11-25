@@ -13,7 +13,7 @@ Actualizado el **25 de noviembre de 2026**. El frontend se publica en Cloudflare
 ## Secciones del portafolio
 
 - **Inicio y navegación** con portada animada, stack, menú móvil desplegable y selector de español, inglés y portugués de Brasil.
-- **Proyectos** con filtros y contadores por tipo, área y estado, cintas animadas, capturas en marcos de monitor y accesos a los repositorios o sitios publicados.
+- **Proyectos** con una fila de filtros por tipo, área y estado, contadores por opción, cintas animadas, capturas en marcos de monitor y accesos a los repositorios o sitios publicados.
 - **Servicios y proceso de trabajo** con ilustraciones y explicaciones del alcance de cada servicio, desde la primera conversación hasta la entrega.
 - **Sobre mí y trayectoria** con relato profesional, fortalezas, línea de tiempo de experiencia y formación, títulos, idiomas y credenciales.
 - **Contacto y agendamiento** con canales profesionales, formulario compatible con Turnstile y agenda con zonas horarias, motivos de reunión, teléfonos internacionales y comprobante PDF. El correo se habilita con un remitente verificado en Resend.
