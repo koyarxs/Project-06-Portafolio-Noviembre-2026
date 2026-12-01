@@ -34,7 +34,7 @@ export default async function ContactPage() {
       <div className={`site-width ${styles.layout}`}>
         <section className={styles.formColumn} aria-labelledby="contact-form-title">
           <h2 id="contact-form-title"><Text>Formulario de contacto</Text></h2>
-          <ContactForm linkedin={linkedin} siteKey={contactTurnstileSiteKey()} />
+          <ContactForm siteKey={contactTurnstileSiteKey()} />
         </section>
         <aside className={styles.sideColumn} aria-labelledby="contact-social-title">
           <h2 id="contact-social-title"><Text>Mis redes profesionales</Text></h2>

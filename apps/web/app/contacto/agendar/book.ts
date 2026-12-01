@@ -1,7 +1,7 @@
 'use server';
 
 import { contactTurnstileSiteKey } from '../turnstile-config';
-import { verifyContactChallenge } from '../actions';
+import { verifyContactChallenge } from '../turnstile-config';
 import { bookingDatabase } from './database';
 import { sendBookingReceipt } from './email';
 import { candidateSlots } from './schedule';

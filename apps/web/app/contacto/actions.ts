@@ -1,26 +1,50 @@
 'use server';
 
-import { siteUrl } from '../../lib/seo';
-import { contactTurnstileSecret, useLocalTurnstileKeys } from './turnstile-config';
+import { contactTopics } from './topics';
+import { contactTurnstileSiteKey, verifyContactChallenge } from './turnstile-config';
 
-export async function verifyContactChallenge(token: string): Promise<boolean> {
-  const localTest = useLocalTurnstileKeys();
-  const secret = contactTurnstileSecret();
-  if (!secret || typeof token !== 'string' || !token || token.length > 2048) return false;
+export async function sendContactMessage(fields: FormData, token: string, submissionId: string) {
+  const name = readField(fields, 'name');
+  const email = readField(fields, 'email');
+  const message = readField(fields, 'message');
+  const topic = contactTopics.find(item => item === fields.get('topic'));
+  if (!name || name.length > 100 || email === undefined || email.length > 254 ||
+      (email && !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*$/i.test(email)) ||
+      !message || message.length > 1200 || !topic ||
+      typeof submissionId !== 'string' || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(submissionId)) {
+    return 'invalid' as const;
+  }
+
+  const key = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.CONTACT_EMAIL_FROM?.trim() || process.env.BOOKING_EMAIL_FROM?.trim();
+  if (!key || !from) return 'failed' as const;
+  if (contactTurnstileSiteKey() && !await verifyContactChallenge(token)) return 'challenge' as const;
 
   try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      body: new URLSearchParams({ secret, response: token }),
-      signal: AbortSignal.timeout(6000),
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': `veltrix-contact-${submissionId}`,
+      },
+      body: JSON.stringify({
+        from,
+        to: ['bpyerko@gmail.com'],
+        reply_to: email || undefined,
+        subject: `Contacto Veltrix · ${topic}`,
+        text: `Nombre: ${name}\nCorreo: ${email || 'Sin correo de respuesta'}\n\n${message}`,
+      }),
+      signal: AbortSignal.timeout(5000),
       cache: 'no-store',
     });
-    if (!response.ok) return false;
-    const result: { success?: boolean; hostname?: string; action?: string } = await response.json();
-    if (result.success !== true) return false;
-    if (localTest) return result.hostname === 'example.com';
-    return result.hostname === siteUrl.hostname && result.action === 'contact_draft';
+    return response.ok ? 'sent' as const : 'failed' as const;
   } catch {
-    return false;
+    return 'failed' as const;
   }
+}
+
+function readField(fields: FormData, key: string) {
+  const value = fields.get(key);
+  if (typeof value === 'string') return value.trim();
 }

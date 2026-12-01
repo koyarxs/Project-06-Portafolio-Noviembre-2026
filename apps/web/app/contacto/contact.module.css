@@ -34,6 +34,7 @@
 .formColumn h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
 .sideColumn h2 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
 .form { display: grid; gap: 10px; }
+.formFields { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .phoneFields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 10px; }
 .phoneFields label { min-width: 0; }
@@ -115,9 +116,7 @@
 .github .mark { background: #181717; color: #fff; outline: 1px solid #607085; }
 .mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #e0edfc; color: #14588e; }
 .mark :is(img, svg) { width: 18px; height: 18px; flex: none; }
-.draft { display: grid; gap: 12px; border-top: 1px solid #4e627a; padding-top: 16px; }
-.draftActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
-.draftActions a, .resume a { color: #10539a; font-weight: 750; text-decoration: underline; }
+.resume a { color: #10539a; font-weight: 750; text-decoration: underline; }
 .resume { margin-top: 14px; }
 .booking { max-width: 860px; }
 .bookingBack { display: inline-flex; gap: 7px; align-items: center; color: #24558a; font-size: .86rem; }

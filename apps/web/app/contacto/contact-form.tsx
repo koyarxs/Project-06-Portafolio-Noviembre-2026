@@ -2,104 +2,94 @@
 
 import { useCallback, useRef, useState, type FormEvent } from 'react';
 import { Text, useLanguage } from '../../components/language-provider';
-import { verifyContactChallenge } from './actions';
+import { sendContactMessage } from './actions';
 import { ContactChallenge } from './contact-challenge';
+import { contactTopics } from './topics';
 import styles from './contact.module.css';
 
-const topics = ['Proyecto o cotización', 'Oportunidad laboral', 'Colaboración', 'Otra consulta'];
-
-export function ContactForm({ linkedin, siteKey }: { linkedin: string; siteKey?: string }) {
+export function ContactForm({ siteKey }: { siteKey?: string }) {
   const { t } = useLanguage();
-  const [draft, setDraft] = useState('');
-  const [copied, setCopied] = useState(false);
   const [token, setToken] = useState('');
   const [attempt, setAttempt] = useState(0);
-  const [checking, setChecking] = useState(false);
-  const [challengeError, setChallengeError] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [result, setResult] = useState<Awaited<ReturnType<typeof sendContactMessage>> | null>(null);
+  const submissionId = useRef('');
+  const pending = useRef(false);
   const reportChallengeError = useCallback(() => {
     setToken('');
-    setChallengeError(true);
+    setResult('challenge');
   }, []);
-  const draftField = useRef<HTMLTextAreaElement>(null);
 
-  async function compose(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (checking) return;
-    const fields = new FormData(event.currentTarget);
-    const name = String(fields.get('name') ?? '').trim();
-    const email = String(fields.get('email') ?? '').trim();
-    const message = String(fields.get('message') ?? '').trim();
-    const topic = topics.find(item => item === fields.get('topic'));
+    if (pending.current) return;
+    const form = event.currentTarget;
 
-    for (const input of event.currentTarget.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')) {
-      input.setCustomValidity(input.required && !input.value.trim() ? t('Completa este campo.') : '');
+    for (const input of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]')) {
+      input.setCustomValidity(input.value.trim() ? '' : t('Completa este campo.'));
     }
-    if (!event.currentTarget.reportValidity() || !topic) return;
+    if (!form.reportValidity()) return;
 
-    if (siteKey) {
-      if (!token) {
-        setChallengeError(true);
-        return;
+    if (siteKey && !token) {
+      setResult('challenge');
+      return;
+    }
+
+    const fields = new FormData(form);
+    pending.current = true;
+    setSending(true);
+    setResult(null);
+    try {
+      submissionId.current ||= crypto.randomUUID();
+      const status = await sendContactMessage(fields, token, submissionId.current);
+      if (status === 'sent') {
+        form.reset();
+        submissionId.current = '';
       }
-      setChecking(true);
-      let valid = false;
-      try { valid = await verifyContactChallenge(token); }
-      catch { /* The retry message also covers connection errors. */ }
-      finally {
-        setChecking(false);
+      setResult(status);
+    } catch {
+      setResult('failed');
+    } finally {
+      if (siteKey) {
         setToken('');
         setAttempt(value => value + 1);
       }
-      setChallengeError(!valid);
-      if (!valid) return;
-    }
-
-    setDraft([`${t(topic)}\n\n${message}`, [name, email].filter(Boolean).join('\n')].join('\n\n'));
-    setCopied(false);
-  }
-
-  async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(draft);
-      setCopied(true);
-    } catch {
-      draftField.current?.focus();
-      draftField.current?.select();
+      pending.current = false;
+      setSending(false);
     }
   }
 
   return (
-    <form className={styles.form} method="post" onSubmit={compose} onInput={event => {
+    <form className={styles.form} method="post" onSubmit={submit} onInput={event => {
       const field = event.target;
       if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.setCustomValidity('');
-      setDraft('');
-      setCopied(false);
+      if (field instanceof HTMLInputElement && field.type === 'hidden') return;
+      submissionId.current = '';
+      setResult(null);
     }}>
-      <div className={styles.fields}>
-        <label><Text>Nombre</Text><input name="name" autoComplete="name" required maxLength={100} /></label>
-        <label><Text>Correo electrónico (opcional)</Text><input name="email" type="email" autoComplete="email" maxLength={254} /></label>
-      </div>
-      <label><Text>Tipo de consulta</Text>
-        <select name="topic" defaultValue="" required>
-          <option value="" disabled>{t('Selecciona un tema')}</option>
-          {topics.map(topic => <option key={topic} value={topic}>{t(topic)}</option>)}
-        </select>
-      </label>
-      <label><Text>Tu mensaje</Text>
-        <textarea name="message" rows={4} required maxLength={1200} placeholder={t('Cuéntame qué necesitas y en qué etapa estás.')} />
-      </label>
-      {siteKey && <ContactChallenge key={attempt} siteKey={siteKey} onToken={setToken} onError={reportChallengeError} />}
-      {challengeError && <p className={styles.note} role="alert"><Text>No se pudo completar la verificación. Intenta nuevamente o abre LinkedIn.</Text></p>}
-      <button type="submit" disabled={checking}><Text>{checking ? 'Verificando…' : 'Preparar consulta'}</Text><span aria-hidden="true">↓</span></button>
-      <p className={styles.note}><Text>Prepara tu mensaje para copiarlo y enviarlo por LinkedIn.</Text></p>
-      {draft && <div className={styles.draft}>
-        <label><Text>Consulta preparada</Text><textarea ref={draftField} readOnly value={draft} rows={5} /></label>
-        <div className={styles.draftActions}>
-          <button type="button" onClick={copyDraft}>{t(copied ? 'Mensaje copiado.' : 'Copiar mensaje')}</button>
-          <a href={linkedin} target="_blank" rel="noopener noreferrer"><Text>Abrir LinkedIn</Text> ↗</a>
+      <fieldset className={styles.formFields} disabled={sending}>
+        <div className={styles.fields}>
+          <label><Text>Nombre</Text><input name="name" autoComplete="name" required maxLength={100} /></label>
+          <label><Text>Correo electrónico (opcional)</Text><input name="email" type="email" autoComplete="email" maxLength={254} /></label>
         </div>
-      </div>}
-      <span role="status" className="sr-only">{t(copied ? 'Mensaje copiado.' : draft ? 'Consulta preparada' : '')}</span>
+        <label><Text>Tipo de consulta</Text>
+          <select name="topic" defaultValue="" required>
+            <option value="" disabled>{t('Selecciona un tema')}</option>
+            {contactTopics.map(topic => <option key={topic} value={topic}>{t(topic)}</option>)}
+          </select>
+        </label>
+        <label><Text>Tu mensaje</Text>
+          <textarea name="message" rows={4} required maxLength={1200} placeholder={t('Cuéntame qué necesitas y en qué etapa estás.')} />
+        </label>
+      </fieldset>
+      {siteKey && <ContactChallenge key={attempt} siteKey={siteKey} onToken={setToken} onError={reportChallengeError} />}
+      <button type="submit" disabled={sending}><Text>{sending ? 'Enviando…' : 'Enviar consulta'}</Text></button>
+      <p className={result === 'sent' ? styles.note : 'sr-only'} role="status">
+        {result === 'sent' && <Text>Tu consulta se envió correctamente.</Text>}
+      </p>
+      {result === 'challenge' && <p className={styles.note} role="alert"><Text>No se pudo completar la verificación. Intenta nuevamente o abre LinkedIn.</Text></p>}
+      {result === 'invalid' && <p className={styles.note} role="alert"><Text>Revisa los campos del formulario e inténtalo nuevamente.</Text></p>}
+      {result === 'failed' && <p className={styles.note} role="alert"><Text>No se pudo enviar tu consulta. Intenta nuevamente.</Text></p>}
     </form>
   );
 }

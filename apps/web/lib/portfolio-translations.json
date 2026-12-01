@@ -3003,33 +3003,25 @@
     "Email address (optional)",
     "E-mail (opcional)"
   ],
-  "Preparar consulta": [
-    "Prepare inquiry",
-    "Preparar mensagem"
+  "Enviar consulta": [
+    "Send message",
+    "Enviar mensagem"
   ],
-  "Prepara tu mensaje para copiarlo y enviarlo por LinkedIn.": [
-    "Prepare your message to copy and send on LinkedIn.",
-    "Prepare sua mensagem para copiar e enviar pelo LinkedIn."
+  "Enviando…": [
+    "Sending…",
+    "Enviando…"
   ],
-  "Consulta preparada": [
-    "Inquiry ready",
-    "Mensagem pronta"
+  "Tu consulta se envió correctamente.": [
+    "Your message was sent successfully.",
+    "Sua mensagem foi enviada com sucesso."
   ],
-  "Copiar mensaje": [
-    "Copy message",
-    "Copiar mensagem"
+  "Revisa los campos del formulario e inténtalo nuevamente.": [
+    "Check the form fields and try again.",
+    "Confira os campos do formulário e tente novamente."
   ],
-  "Mensaje copiado.": [
-    "Message copied.",
-    "Mensagem copiada."
-  ],
-  "Abrir LinkedIn": [
-    "Open LinkedIn",
-    "Abrir LinkedIn"
-  ],
-  "Verificando…": [
-    "Verifying…",
-    "Verificando…"
+  "No se pudo enviar tu consulta. Intenta nuevamente.": [
+    "Your message could not be sent. Please try again.",
+    "Não foi possível enviar sua mensagem. Tente novamente."
   ],
   "No se pudo completar la verificación. Intenta nuevamente o abre LinkedIn.": [
     "Verification could not be completed. Try again or open LinkedIn.",

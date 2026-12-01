@@ -103,9 +103,11 @@ La ruta /contacto/agendar guarda las reservas en D1. Wrangler aprovisiona BOOKIN
 
 Para enviar los comprobantes por correo, configura RESEND_API_KEY como secreto y BOOKING_EMAIL_FROM como variable con un remitente verificado. Usa BOOKING_NOTIFY_EMAIL si se requiere que el titular reciba una copia. Sin correo configurado, la reserva sigue guardada y se puede descargar el comprobante. Verifica una reserva y la recepción del correo antes de abrir la agenda al público.
 
-### Turnstile en Conversemos
+### Correo y Turnstile en el formulario de contacto
 
-En **Turnstile → Add widget**, elige el modo **Managed** y autoriza `veltrix.bpyerko.workers.dev`. En **Workers & Pages → veltrix → Settings → Runtime variables and secrets**, guarda la clave pública como variable `TURNSTILE_SITE_KEY` y la clave privada como secreto `TURNSTILE_SECRET_KEY`. Conserva `SITE_URL` con el origen público del Worker. El servidor verifica el token, el hostname y la acción `contact_draft` antes de habilitar el borrador. Los campos de la consulta permanecen en el navegador y el visitante envía el mensaje por LinkedIn. Las claves oficiales de prueba solo se activan con `TURNSTILE_TEST_MODE=1` en `next dev`, con `SITE_URL` local y sin claves reales. Para visitantes, el widget aparece al configurar el par de claves reales.
+El formulario de `/contacto` envía las consultas a `bpyerko@gmail.com`. Configura `RESEND_API_KEY` como secreto y `CONTACT_EMAIL_FROM` con un remitente verificado en Resend. Si ya existe `BOOKING_EMAIL_FROM`, el formulario puede usar ese remitente. Cuando el visitante incluye su correo, se utiliza para responder a la consulta. Después de publicar, comprueba un envío y su llegada al buzón.
+
+En **Turnstile → Add widget**, elige el modo **Managed** y autoriza `veltrix.bpyerko.workers.dev`. En **Workers & Pages → veltrix → Settings → Runtime variables and secrets**, guarda la clave pública como variable `TURNSTILE_SITE_KEY` y la clave privada como secreto `TURNSTILE_SECRET_KEY`. Conserva `SITE_URL` con el origen público del Worker. Cuando el par está configurado, el servidor verifica el token, el hostname y la acción `contact_draft` antes de enviar el correo. Las claves oficiales de prueba solo se activan con `TURNSTILE_TEST_MODE=1` en `next dev`, con `SITE_URL` local y sin claves reales.
 
 ### Vista previa de LinkedIn
 
