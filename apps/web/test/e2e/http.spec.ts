@@ -67,7 +67,11 @@ test('keeps the authorized portfolio content visible when the API is offline', a
   const html = await home.text();
   expect(home.status()).toBe(200);
   for (const name of ['Yerko Barrera', 'Pawly', 'Zenvik', 'FraudShield', 'Falta Uno', 'FlyMaster']) expect(html).toContain(name);
-  expect(html).toContain('/images/yerko-hero-v2.png');
+  expect(html).toContain('Avatar ilustrado de Yerko Barrera con lentes');
+  expect(html).toContain('aria-label="LinkedIn"');
+  expect(html).toContain('aria-label="GitHub"');
+  expect(html).toContain('https://www.instagram.com/k0yarxs/');
+  expect(html).not.toContain('/images/yerko-hero-v2.png');
   expect(html).toContain('https://flymaster.cl');
   expect(html).toContain('github.com/koyarxs/Project-02-FlyMaster');
   expect(html).toContain('aria-label="GitHub · FlyMaster · privado"');

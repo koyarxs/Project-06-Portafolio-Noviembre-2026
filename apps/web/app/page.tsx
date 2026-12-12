@@ -4,7 +4,7 @@ import { PortfolioSection } from '../components/public-work';
 import { TechnologyStack } from '../components/technology-stack';
 import { TechnologyCarousel } from '../components/technology-carousel';
 import { DigitalFireworks } from '../components/digital-fireworks';
-import { DeveloperAvatar } from '../components/developer-avatar';
+import { HeroPortrait, HeroSocialLinks } from '../components/hero-identity';
 import { HeroSequence } from '../components/hero-sequence';
 import { HeroActions, HeroRole } from '../components/hero-actions';
 import { FaqSection } from '../components/faq-section';
@@ -22,10 +22,10 @@ export default function Home() {
      <h1 id="hero-title"><span className="hero-greeting"><Text>Hola, soy Yerko.</Text></span>{' '}<HeroRole /></h1>
      <p className="hero-degree"><Text>Ingeniero en Computación e Informática</Text></p>
      <p className="hero-tagline"><Text>Desarrollo aplicaciones web con React, Next.js y TypeScript. Construyo APIs con NestJS y conecto sus datos con PostgreSQL.</Text></p>
-     <DeveloperAvatar />
      <HeroActions />
    </div>
    <div className="hero-ecosystem">
+   <HeroSocialLinks />
    <div className="orbit-stage">
      <div className="orbit-aura" aria-hidden="true" />
      <svg className="stack-network" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
@@ -35,7 +35,7 @@ export default function Home() {
        {[[220,70],[780,70],[120,235],[880,235],[180,400],[820,400]].map(([cx,cy]) => <g key={cx}><circle cx={cx} cy={cy} r="7" className="network-node-halo" /><circle cx={cx} cy={cy} r="2.5" className="network-node" /></g>)}
      </svg>
      <div className="holo-platform" aria-hidden="true"><span /><span /><span /></div><span className="orbit-backdrop" aria-hidden="true">FULL STACK</span>
-     <div className="orbit-person"><Image src="/images/yerko-hero-v2.png" alt="Yerko Barrera sonriendo con los brazos cruzados" width={1152} height={1408} sizes="(max-width: 760px) 50vw, 300px" priority className="orbit-photo" /></div>
+     <HeroPortrait />
      <ul className="orbit-technologies" aria-label="Mi stack tecnológico">
        {[
          ['react', 'React', 'Interfaces'], ['typescript', 'TypeScript', 'Lenguaje'],
